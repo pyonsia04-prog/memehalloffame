@@ -14,6 +14,8 @@
     mail:'M3 6h18v13H3z M3 7l9 7 9-7',
     list:'M8 5h13 M8 12h13 M8 19h13 M3 5h1 M3 12h1 M3 19h1',
     home:'M3 11l9-8 9 8v10h-6v-7H9v7H3z',
+    globe:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M2 12h20 M12 2c-5 5-5 15 0 20 M12 2c5 5 5 15 0 20',
+    compass:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M16 8l-3 6-5 2 3-6z',
     search:'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14z M15 15l6 6',
     moon:'M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11z',
     sun:'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2'
@@ -23,7 +25,7 @@
   const navItems=[
     ['#top','ホーム','home'],['#collection','ミーム図鑑','grid'],['#featured','公式殿堂','award'],
     ['#monthly-hall','月間殿堂','award'],['#ranking','ランキング','chart'],['#timeline','ミーム年表','clock'],
-    ['#community','交流広場','chat'],['#atlas-tools','図鑑ツール','tools'],['#request','掲載リクエスト','mail'],['#patch-notes','更新履歴','list']
+    ['#community','交流広場','chat'],['#world-meme-map','世界ミームマップ','globe'],['#hidden-discoveries','隠しミーム発見','compass'],['#atlas-tools','図鑑ツール','tools'],['#request','掲載リクエスト','mail'],['#patch-notes','更新履歴','list']
   ];
   function navHtml(){return navItems.map(([href,label,i])=>'<a href="'+href+'" data-gallery-nav="'+href+'">'+icon(i)+'<span>'+label+'</span></a>').join('');}
   function cover(e,prefix=''){

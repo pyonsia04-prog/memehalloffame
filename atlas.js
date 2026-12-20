@@ -25,6 +25,7 @@
     {id:'au',ja:'オーストラリア',en:'Australia',x:292,y:139},
     {id:'de',ja:'ドイツ',en:'Germany',x:184,y:52},
     {id:'gh',ja:'ガーナ',en:'Ghana',x:162,y:82},
+    {id:'tr',ja:'トルコ',en:'Türkiye',x:203,y:62},
     {id:'other',ja:'海外・国未確認',en:'Overseas, country unknown',x:0,y:0}
   ];
   const known={
@@ -40,6 +41,10 @@
   // Only assign countries when an origin is known; the rest remain unconfirmed.
   known.us=known.us.filter(n=>n!=='Doge');
   known.us.push('Pepe the Frog');
+  known.us=known.us.filter(n=>n!=='Salt Bae');
+  known.us.push('Nyan Cat','Numa Numa');
+  known.tr=['Salt Bae'];
+  known.jp.push('Dramatic Chipmunk');
   known.gb=[];
   const normal=s=>String(s||'').toLowerCase().replace(/[^a-z0-9\u3040-\u30ff\u3400-\u9fff]/g,'');
   const countryNames=new Map(Object.entries(known).flatMap(([id,names])=>names.map(n=>[normal(n),id])));
@@ -187,9 +192,7 @@
       countries.filter(c=>c.x).map(c=>'<circle cx="'+c.x+'" cy="'+c.y+'" r="3.6" fill="var(--atlas-accent)" stroke="var(--atlas-panel)" stroke-width="1.3"><title>'+esc(c[lang()])+'</title></circle>').join('')+'</svg>';
   }
   function mapPanel(){
-    return '<section class="atlas-panel"><h3>'+esc(t('世界ミームマップ','World meme map'))+'</h3><p>'+esc(t('元ネタの発祥地を概略地図に表示します。世界的な流行の発祥地とは異なる場合があります。国が未確認の海外ミームは別枠です。','Approximate locations of original material, which may differ from where the meme spread. Unconfirmed overseas origins are grouped separately.'))+'</p>'+
-      '<div class="atlas-map">'+mapSvg()+'</div><div class="atlas-controls">'+countries.map(c=>'<button data-country="'+c.id+'">'+esc(c[lang()])+' · '+data.filter(e=>country(e)===c.id).length+'</button>').join('')+
-      '</div><div id="atlas-country-results" class="atlas-status"></div></section>';
+    return globalThis.MemeExplorer.mapPanel({data,country,countries,lang,page});
   }
   function annualPanel(){
     const year=new Date().getFullYear();
@@ -234,8 +237,7 @@
     {id:'ten',name:'収蔵庫の探検家',en:'Archive explorer',condition:10,ja:'十冊の記録を読み終えた探検家が、次のページを探している。図鑑オリジナルの隠し展示です。',eng:'An explorer who has read ten records searches for the next page. An original hidden exhibit.'}
   ];
   function secretsPanel(){
-    return '<section class="atlas-panel"><h3>'+esc(t('隠しミーム発見','Hidden discoveries'))+'</h3><p>'+esc(t('個別ページを訪れると、図鑑オリジナルの隠し展示が解放されます。','Visit individual pages to unlock original archive exhibits.'))+'</p><ul class="atlas-list">'+
-      secrets.map(s=>'<li>'+(state.visited.length>=s.condition?'<details><summary>🔓 '+esc(t(s.name,s.en))+'</summary><p>'+esc(t(s.ja,s.eng))+'</p></details>':esc('🔒 '+t(s.condition+'件の詳細ページを訪問', 'Visit '+s.condition+' detail pages')))+'</li>').join('')+'</ul></section>';
+    return globalThis.MemeExplorer.secretsPanel({data,lang,page});
   }
   function conservation(){
     const now=new Date(), split=dateKey(new Date(now.getTime()-30*86400000)), start=dateKey(new Date(now.getTime()-60*86400000));
@@ -324,7 +326,7 @@
     section.innerHTML='<div class="atlas-kicker">Archive tools</div><h2>'+esc(t('図鑑ツール','Archive tools'))+'</h2>'+
       '<p>'+esc(t('表示設定、世界の分布、年間表彰や収蔵記録をまとめて確認できます。','Explore display settings, origins, annual awards and archive records.'))+'</p>'+
       '<nav class="atlas-nav"><a href="#atlas-settings">'+esc(t('表示設定','Settings'))+'</a><a href="#atlas-explore">'+esc(t('探索','Explore'))+'</a><a href="#atlas-records">'+esc(t('記録と管理','Records'))+'</a></nav>'+
-      '<div id="atlas-settings">'+settings()+'</div><div id="atlas-explore" class="atlas-grid">'+mapPanel()+imagePanel()+audioPanel()+secretsPanel()+'</div>'+
+      '<div id="atlas-settings">'+settings()+'</div><div id="atlas-explore">'+mapPanel()+secretsPanel()+'<div class="atlas-grid">'+imagePanel()+audioPanel()+'</div></div>'+
       '<div id="atlas-records" class="atlas-grid">'+annualPanel()+'<section class="atlas-panel"><h3>'+esc(t('図鑑の閲覧統計','Archive views'))+'</h3>'+chart(counts())+'</section><div id="atlas-conservation">'+conservation()+'</div>'+notificationPanel()+correctionDesk()+'</div>';
     updatePressed();awards();drawProposals();
   }
