@@ -137,7 +137,7 @@
   }
   function renderDetail(){
     const e=byId.get(detail);if(!e)return;
-    const sourceUrl=approved.get(e.id)?.source||references[e.id]?.source||e.source;
+    const sourceUrl=approved.get(e.id)?.source||references[e.id]?.source||e.timelineSource||e.source;
     const source=sourceUrl&&/^https?:\/\//i.test(sourceUrl)?'<a href="'+esc(sourceUrl)+'" target="_blank" rel="noopener"> '+esc(t('参考資料 ↗','Source ↗'))+'</a>':'';
     const correction=approved.get(e.id);
     el('atlas-detail-content').innerHTML=
@@ -146,8 +146,8 @@
       '<div class="atlas-tags">'+[countryLabel(e),...e.genres.map(g=>lang()==='en'?(genres[g]||g):g)].map(g=>'<span class="atlas-tag">'+esc(g)+'</span>').join('')+'</div>'+
       '<p>'+esc(description(e))+'</p>'+(lang()==='en'&&!globalThis.MemeAtlasEnglish?.[e.id]&&!state.translations?.[e.id]?'<div class="atlas-caption">Japanese original · English translation pending. <button data-translate="'+esc(e.id)+'">Translate on device</button> <a href="https://translate.google.com/?sl=ja&amp;tl=en&amp;text='+encodeURIComponent(correction?.text||e.description)+'&amp;op=translate" target="_blank" rel="noopener">Translate externally ↗</a><p id="atlas-translation-status" role="status"></p></div>':'')+
       '</div>'+visual(e)+'</section>'+
-      '<section class="atlas-panel"><h2>'+esc(t('元ネタと記録','Origins & history'))+'</h2><p>'+esc(t('年表の記録','Timeline record'))+'　'+esc(e.date||t('未確認','Unconfirmed'))+(e.dateKind?' · '+esc(e.dateKind):'')+'</p>'+
-      '<p>'+esc(t('元ネタ・流行の経緯','Origin and spread'))+'　'+esc(description(e))+'</p><div class="atlas-actions">'+source+
+      '<section class="atlas-panel"><h2>'+esc(t('元ネタと記録','Origins & history'))+'</h2><p>'+esc(t('年表の記録','Timeline record'))+'　'+esc(e.date||t('未確認','Unconfirmed'))+(e.dateKind&&lang()==='ja'?' · '+esc(e.dateKind):'')+'</p>'+
+      (e.history?'<p>'+esc(t(e.history,'Japanese timeline record · '+e.history))+'</p>':'')+'<div class="atlas-actions">'+source+
       (references[e.id]?.video?'<a href="'+esc(references[e.id].video)+'" target="_blank" rel="noopener">'+esc(t('関連動画 ↗','Related video ↗'))+'</a>':'')+
       '<a href="https://www.youtube.com/results?search_query='+encodeURIComponent(e.name)+'" target="_blank" rel="noopener">'+esc(t('関連動画を検索 ↗','Find related videos ↗'))+'</a></div></section>'+
       '<section class="atlas-panel"><h2>'+esc(t('閲覧の推移','View history'))+'</h2>'+chart(counts([e.id]))+'</section>'+
@@ -250,7 +250,7 @@
       (rows.length?'<ul class="atlas-list">'+rows.map(r=>'<li>'+link(r.e)+' · '+esc(r.drop>=.75?t('Ⅰ類','Class I'):r.drop>=.5?t('Ⅱ類','Class II'):t('準絶滅','Preliminary'))+' · '+r.before+' → '+r.after+'</li>').join('')+'</ul>':'<p>'+esc(t('分類に必要な閲覧記録がまだありません。','Not enough browsing history to classify entries yet.'))+'</p>')+'</section>';
   }
   function imagePanel(){
-    return '<section class="atlas-panel"><h3>'+esc(t('画像からミーム検索','Search by image'))+'</h3><p>'+esc(t('画像を端末内で比較します。比較対象は図鑑のオリジナル解説イラストがある項目です。画像は送信されません。','Images are compared on this device against the archive’s original illustrations. Your image is not uploaded.'))+'</p>'+
+    return '<section class="atlas-panel"><h3>'+esc(t('画像からミーム検索','Search by image'))+'</h3><p>'+esc(t('画像を端末内で比較します。比較対象は解説イラストと一部の代表画像です。選んだ画像は送信されません。','Images are compared on this device against illustrations and selected representative images. Your image is not uploaded.'))+'</p>'+
       '<label>'+esc(t('画像を選択','Choose an image'))+' <input id="atlas-image" type="file" accept="image/*"></label><div id="atlas-image-results" class="atlas-status" role="status"></div></section>';
   }
   function fingerprint(image){
@@ -258,7 +258,7 @@
     ctx.fillStyle='#fff';ctx.fillRect(0,0,8,8);ctx.drawImage(image,0,0,8,8);
     return Array.from(ctx.getImageData(0,0,8,8).data).filter((_,i)=>i%4!==3);
   }
-  function loadImage(url){return new Promise((resolve,reject)=>{const im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=url;});}
+  function loadImage(url){return new Promise((resolve,reject)=>{const im=new Image();if(/^https:/.test(url))im.crossOrigin='anonymous';im.onload=()=>resolve(im);im.onerror=reject;im.src=url;});}
   async function imageSearch(file){
     const target=el('atlas-image-results');if(!file||!target)return;
     target.textContent=t('比較中…','Comparing…');const url=URL.createObjectURL(file);
@@ -269,8 +269,13 @@
         const blob=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
         try{const ref=fingerprint(await loadImage(blob));const distance=ref.reduce((s,n,i)=>s+Math.abs(n-input[i]),0)/ref.length;matches.push({e,distance});}finally{URL.revokeObjectURL(blob);}
       }
+      for(const [id,photo] of Object.entries(images)){
+        const e=byId.get(id);if(!e)continue;
+        try{const ref=fingerprint(await loadImage(photo.url));const distance=ref.reduce((s,n,i)=>s+Math.abs(n-input[i]),0)/ref.length;matches.push({e,distance});}catch{}
+      }
       matches.sort((a,b)=>a.distance-b.distance);
-      target.innerHTML='<p>'+esc(t('色と配置が近い候補（イラスト比較）','Closest illustration colors and layout'))+'</p><ol>'+matches.slice(0,5).map(m=>'<li>'+link(m.e)+'</li>').join('')+'</ol>';
+      const unique=[...new Map(matches.map(m=>[m.e.id,m]).reverse()).values()].sort((a,b)=>a.distance-b.distance);
+      target.innerHTML='<p>'+esc(t('色と配置が近い候補','Closest colors and layout'))+'</p><ol>'+unique.slice(0,5).map(m=>'<li>'+link(m.e)+'</li>').join('')+'</ol>';
     }catch{target.textContent=t('画像を読み込めませんでした。','Could not read this image.');}
     finally{URL.revokeObjectURL(url);}
   }
