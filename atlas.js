@@ -212,25 +212,7 @@
       return '<h4>'+esc(label)+'</h4>'+(top.length?'<ol>'+top.map(([id,n])=>'<li>'+link(byId.get(id))+' · '+n+'</li>').join('')+'</ol>':esc(t('対象の投票はありません。','No ballots for this year.')));
     }).join('');
   }
-  function audioPanel(){
-    const names=['Doge','This Is Fine','草','ぬるぽ→ガッ','やれやれだぜ'];
-    const items=names.map(n=>data.find(e=>normal(e.name)===normal(n))).filter(Boolean);
-    return '<section class="atlas-panel"><h3>'+esc(t('ミーム音声ライブラリ','Audio library'))+'</h3><p>'+esc(t('ブラウザーの合成音声による名前の読み上げと、独自生成した効果音です。原作の音声は収録していません。','Browser-generated speech reads names aloud. Sound effects are synthesized here. Original recordings are not included.'))+'</p>'+
-      '<div class="atlas-controls">'+items.map(e=>'<button data-speak="'+esc(e.id)+'">▶ '+esc(e.name)+'</button>').join('')+
-      ['chime','pop','click'].map(s=>'<button data-sound="'+s+'">♪ '+esc(({chime:t('チャイム','Chime'),pop:t('ポップ','Pop'),click:t('クリック','Click')})[s])+'</button>').join('')+
-      '</div><p class="atlas-status" id="atlas-audio-status" role="status"></p></section>';
-  }
-  let audioContext;
-  function sound(kind){
-    const C=globalThis.AudioContext||globalThis.webkitAudioContext;
-    if(!C){el('atlas-audio-status').textContent=t('このブラウザーでは再生できません。','Audio is unavailable.');return;}
-    audioContext ||= new C();
-    audioContext.resume();
-    const now=audioContext.currentTime, notes=kind==='chime'?[523,659,784]:kind==='pop'?[620]:[240];
-    notes.forEach((f,i)=>{const o=audioContext.createOscillator(),g=audioContext.createGain(),start=now+i*.12;
-      o.type='sine';o.frequency.setValueAtTime(f,start);g.gain.setValueAtTime(.001,start);g.gain.exponentialRampToValueAtTime(.12,start+.015);g.gain.exponentialRampToValueAtTime(.001,start+.16);
-      o.connect(g);g.connect(audioContext.destination);o.start(start);o.stop(start+.17);});
-  }
+  function audioPanel(){return globalThis.MemeMedia.audioPanel({data,lang,page});}
   const secrets=[
     {id:'first',name:'図鑑のしおり',en:'Archive bookmark',condition:1,ja:'閉じた図鑑から、しおりだけがひょっこり顔を出す。図鑑オリジナルの隠し展示です。',eng:'A bookmark peeks out of a closed archive. An original hidden exhibit.'},
     {id:'three',name:'三つの足あと',en:'Three footprints',condition:3,ja:'三つの足あとをたどると、最後は図鑑の入口に戻ってくる。図鑑オリジナルの隠し展示です。',eng:'Three footprints lead right back to the archive entrance. An original hidden exhibit.'},
@@ -251,65 +233,11 @@
     return '<section class="atlas-panel"><h3>'+esc(t('ミーム絶滅危惧種制度','Endangered meme register'))+'</h3><p>'+esc(t('直近30日とその前30日の、このブラウザーの閲覧数と公開コメント数を合計して比較します。前期間3件以上を対象に、減少率75%以上をⅠ類、50%以上をⅡ類、25%以上を準絶滅とします。全利用者の閲覧数は未集計です。','Compares this browser’s views plus public comments across two 30-day periods. At least 3 earlier events are required. Declines of 75%, 50% and 25% mark classes I, II and preliminary. Site-wide views are not included.'))+'</p>'+
       (rows.length?'<ul class="atlas-list">'+rows.map(r=>'<li>'+link(r.e)+' · '+esc(r.drop>=.75?t('Ⅰ類','Class I'):r.drop>=.5?t('Ⅱ類','Class II'):t('準絶滅','Preliminary'))+' · '+r.before+' → '+r.after+'</li>').join('')+'</ul>':'<p>'+esc(t('分類に必要な閲覧記録がまだありません。','Not enough browsing history to classify entries yet.'))+'</p>')+'</section>';
   }
-  function imagePanel(){
-    return '<section class="atlas-panel"><h3>'+esc(t('画像からミーム検索','Search by image'))+'</h3><p>'+esc(t('全収蔵品の図鑑イラストと、収録済みの資料画像を端末内で色と配置から比較します。選んだ画像は送信されません。','Compare colors and layout against archive illustrations and available reference images on this device. Your image is not uploaded.'))+'</p>'+
-      '<label>'+esc(t('画像を選択','Choose an image'))+' <input id="atlas-image" type="file" accept="image/*"></label><div id="atlas-image-results" class="atlas-status" role="status"></div></section>';
-  }
-  function fingerprint(image){
-    const c=document.createElement('canvas');c.width=8;c.height=8;const ctx=c.getContext('2d',{willReadFrequently:true});
-    ctx.fillStyle='#fff';ctx.fillRect(0,0,8,8);ctx.drawImage(image,0,0,8,8);
-    return Array.from(ctx.getImageData(0,0,8,8).data).filter((_,i)=>i%4!==3);
-  }
-  function loadImage(url){return new Promise((resolve,reject)=>{const im=new Image();if(/^https:/.test(url))im.crossOrigin='anonymous';im.onload=()=>resolve(im);im.onerror=reject;im.src=url;});}
-  async function imageSearch(file){
-    const target=el('atlas-image-results');if(!file||!target)return;
-    target.textContent=t('比較中…','Comparing…');const url=URL.createObjectURL(file);
-    try{
-      const input=fingerprint(await loadImage(url)), matches=[];
-      for(let i=0;i<data.length;i+=16){
-        await Promise.all(data.slice(i,i+16).map(async e=>{
-          const urls=['gallery-art/'+encodeURIComponent(e.id)+'.svg'];
-          if(images[e.id]?.local)urls.push(images[e.id].local);
-          let best=Infinity;
-          for(const src of urls){try{const ref=fingerprint(await loadImage(src));best=Math.min(best,ref.reduce((s,n,j)=>s+Math.abs(n-input[j]),0)/ref.length);}catch{}}
-          if(Number.isFinite(best))matches.push({e,distance:best});
-        }));
-        target.textContent=t('比較中 ','Comparing ')+Math.min(i+16,data.length)+' / '+data.length;
-      }
-      matches.sort((a,b)=>a.distance-b.distance);
-      const unique=[...new Map(matches.map(m=>[m.e.id,m]).reverse()).values()].sort((a,b)=>a.distance-b.distance);
-      target.innerHTML='<p>'+esc(t('色と配置が近い候補','Closest colors and layout'))+'</p><ol>'+unique.slice(0,5).map(m=>'<li>'+link(m.e)+'</li>').join('')+'</ol>';
-    }catch{target.textContent=t('画像を読み込めませんでした。','Could not read this image.');}
-    finally{URL.revokeObjectURL(url);}
-  }
-  function notificationPanel(){
-    return '<section class="atlas-panel"><h3>'+esc(t('新着ミーム通知','New meme alerts'))+'</h3><p>'+esc(t('次にサイトを開いたとき、前回以降の追加を確認します。サイトを閉じている間は通知されません。','New entries are checked when you next open the site. Alerts do not run while the site is closed.'))+'</p>'+
-      '<button data-notify>'+esc(t('ブラウザー通知を有効にする','Enable browser notifications'))+'</button><p id="atlas-notify-status" class="atlas-status" role="status"></p></section>';
-  }
-  async function notificationRegistration(){
-    if(!('serviceWorker' in navigator))return null;
-    try{
-      const base=new URL(detail?'../../':'./',document.baseURI);
-      return await navigator.serviceWorker.register(new URL('atlas-worker.js',base),{scope:base.href});
-    }catch{return null;}
-  }
-  async function notifyNew(names){
-    const registration=await notificationRegistration();
-    const title=t('新着ミーム','New memes'),options={body:names.slice(0,3).join(' / ')};
-    try{if(registration)await registration.showNotification(title,options);else new Notification(title,options);}catch{}
-  }
+  function imagePanel(){return globalThis.MemeMedia.imagePanel({data,lang,page});}
+  function notificationPanel(){return globalThis.MemeNotify.panel({data,lang,page});}
   function checkNew(){
-    const ids=data.map(e=>e.id);
-    if(Array.isArray(state.catalog)){
-      const added=data.filter(e=>!state.catalog.includes(e.id));
-      if(added.length){
-        const status=el('atlas-notify-status');if(status)status.textContent=t('新着：','New: ')+added.map(e=>e.name).join('、');
-        if(state.notify&&'Notification' in globalThis&&Notification.permission==='granted'){
-          notifyNew(added.map(e=>e.name));
-        }
-      }
-    }
-    state.catalog=ids;save();
+    if(!detail&&globalThis.MemeNotify)globalThis.MemeNotify.start(data,{data,lang,page});
+    state.catalog=data.map(e=>e.id);save();
   }
   function correctionDesk(){
     return '<section class="atlas-panel"><h3>'+esc(t('訂正提案の管理','Correction review'))+'</h3><p>'+esc(t('各ミームの詳細ページから提案できます。管理人は GitHub の投稿を確認し、承認コードを同じ場所に投稿してください。','Suggestions come from individual pages. The curator can review them and post the approval code in the same GitHub discussion.'))+'</p>'+
@@ -417,16 +345,6 @@
     }else if(b.dataset.country){
       const items=data.filter(e=>country(e)===b.dataset.country);
       el('atlas-country-results').innerHTML=items.length?'<ul class="atlas-list">'+items.map(e=>'<li>'+link(e)+'</li>').join('')+'</ul>':esc(t('該当する収蔵品はありません。','No matching entries.'));
-    }else if(b.dataset.speak){
-      const e=byId.get(b.dataset.speak),status=el('atlas-audio-status');
-      if(!('speechSynthesis' in globalThis)){status.textContent=t('読み上げに対応していません。','Speech is unavailable.');return;}
-      speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(e.name);u.lang=lang()==='en'?'en-US':'ja-JP';speechSynthesis.speak(u);
-      status.textContent=e.name;
-    }else if(b.dataset.sound){try{sound(b.dataset.sound);}catch{el('atlas-audio-status').textContent=t('再生できませんでした。','Playback failed.');}}
-    else if(b.hasAttribute('data-notify')){
-      const s=el('atlas-notify-status');
-      if(!('Notification' in globalThis)){s.textContent=t('通知に対応していません。','Notifications are unavailable.');return;}
-      try{const permission=await Notification.requestPermission();state.notify=permission==='granted';if(state.notify)await notificationRegistration();save();s.textContent=state.notify?t('通知を有効にしました。','Notifications enabled.'):t('通知は許可されませんでした。','Permission was not granted.');}catch{s.textContent=t('通知を利用できません。','Notifications are unavailable.');}
     }else if(b.hasAttribute('data-copy')){
       const box=b.closest('.atlas-output');copy(box.querySelector('textarea').value,box.querySelector('[role=status]'));
     }else if(b.dataset.approval){
@@ -436,7 +354,7 @@
     }
   });
   document.addEventListener('change',event=>{
-    if(event.target.id==='atlas-image')imageSearch(event.target.files[0]);
+
     if(event.target.id==='atlas-year')awards();
   });
   document.addEventListener('error',event=>{

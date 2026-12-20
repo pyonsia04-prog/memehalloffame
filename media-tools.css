@@ -1,0 +1,26 @@
+.media-panel{min-width:0;scroll-margin-top:85px}
+.media-audio-list{display:grid;gap:8px}
+.media-audio-list>div{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--atlas-line)}
+.media-audio-list button{flex:1;text-align:left}
+.media-audio-list small,.media-audio-list a{font-size:.78rem}
+.media-player:empty,#media-preview:empty,#media-search-status:empty,#notify-status:empty{display:none}
+.media-player{margin:14px 0}
+.media-player-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.media-player iframe{width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:12px;margin:8px 0}
+.media-drop{border:2px dashed var(--atlas-line);border-radius:14px;padding:16px;background:var(--atlas-tint);cursor:pointer}
+.media-drop input{display:block;width:100%;margin-top:10px}
+#media-preview img{max-width:100%;max-height:180px;object-fit:contain;border-radius:10px;margin:10px 0}
+#media-search-status,#notify-status{font-size:.9rem;color:var(--atlas-muted);margin:10px 0}
+.media-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.media-results a{display:flex;flex-direction:column;border:1px solid var(--atlas-line);border-radius:12px;overflow:hidden;text-decoration:none;padding-bottom:8px}
+.media-results img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.media-results strong,.media-results small{padding:3px 8px;overflow-wrap:anywhere}
+.notify-guide,.notify-summary{padding:12px;background:var(--atlas-tint);border-radius:12px;margin:12px 0}
+.notify-summary{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#notify-inbox ul{list-style:none;padding:0}
+#notify-inbox li{padding:10px 8px;border-bottom:1px solid var(--atlas-line)}
+#notify-inbox li.unread{border-left:3px solid var(--atlas-accent)}
+.notify-toast{position:fixed;right:16px;bottom:16px;z-index:100;display:flex;align-items:center;gap:14px;background:#3430a3;color:white;padding:14px 18px;border-radius:12px;box-shadow:0 6px 24px #0003}
+.notify-toast a{color:white;text-decoration:underline}
+.notify-toast button{border:0;background:transparent;color:white;font-size:1.3rem;cursor:pointer}
+@media(max-width:600px){.media-audio-list>div{gap:6px}.media-player iframe{min-height:175px}.notify-toast{left:12px;right:12px;bottom:12px}}

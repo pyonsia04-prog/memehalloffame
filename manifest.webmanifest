@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "ミーム殿堂図鑑",
+  "short_name": "ミーム図鑑",
+  "lang": "ja",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1f2f6",
+  "theme_color": "#5354d8",
+  "icons": [
+    {"src": "app-icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "app-icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
