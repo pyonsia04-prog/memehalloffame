@@ -17,7 +17,7 @@
     p.votes=Array.isArray(value.votes)?value.votes.filter(v=>v&&byId.has(v.id)&&['人気','月間'].includes(v.type)).slice(-500):[];
     p.requests=Array.isArray(value.requests)?value.requests.filter(v=>v&&typeof v.date==='string').slice(-200):[];
     p.rounds=Array.isArray(value.rounds)?value.rounds.filter(r=>r&&Number.isInteger(r.score)&&r.score>=0&&r.score<=(r.total||10)&&[5,10,15,20].includes(r.total||10)&&typeof r.date==='string').slice(-500).map(r=>({
-      score:r.score,total:r.total||10,date:r.date,mode:['mixed','origin','genre','boolean','picture'].includes(r.mode)?r.mode:'legacy',
+      score:r.score,total:r.total||10,date:r.date,challenge:r.challenge===true,at:Number.isFinite(r.at)?r.at:undefined,mode:['mixed','origin','genre','boolean','picture'].includes(r.mode)?r.mode:'legacy',
       difficulty:['easy','normal','hard'].includes(r.difficulty)?r.difficulty:'normal',streak:Number.isInteger(r.streak)?Math.max(0,Math.min(r.streak,r.total||10)):0,
       types:Array.isArray(r.types)?r.types.filter(t=>['origin','genre','boolean','picture'].includes(t)):[]
     })):[];
@@ -28,7 +28,7 @@
   function save(){
     try{localStorage.setItem(storageKey,JSON.stringify(profile));}
     catch{ $('community-notice').textContent='ブラウザーに保存できませんでした。'; }
-    renderProfile(); updateFavoriteButtons();
+    renderProfile(); updateFavoriteButtons(); document.dispatchEvent(new Event("community-profile-updated"));
   }
   function node(tag,text,cls){
     const n=document.createElement(tag);
@@ -95,6 +95,9 @@
       ['vote','投票参加','✓','人気投票を1回記録する',p.votes.length,1,'投票・申請'],
       ['vote5','投票常連','✦','投票を5回記録する',p.votes.length,5,'投票・申請'],
       ['vote20','投票の達人','✸','投票を20回記録する',p.votes.length,20,'投票・申請'],
+      ['daily1','今日の挑戦','☀','今日のクイズを1回完走する',rounds.filter(r=>r.challenge).length,1,'クイズ'],
+      ['daily3','三日チャレンジ','☼','今日のクイズを3日分完走する',new Set(rounds.filter(r=>r.challenge).map(r=>r.date)).size,3,'クイズ'],
+      ['daily7','七日チャレンジ','✴','今日のクイズを7日分完走する',new Set(rounds.filter(r=>r.challenge).map(r=>r.date)).size,7,'クイズ'],
       ['picture','絵解き入門','▧','イラストクイズを1回完走する',rounds.filter(r=>r.mode==='picture').length,1,'クイズ'],
       ['picture10','絵解き名人','▣','イラストクイズで10問正解する',Math.max(0,...rounds.filter(r=>r.mode==='picture').map(r=>r.score)),10,'クイズ'],
       ['request','リクエスト参加','✉','申請送信を履歴に記録する',submitted,1,'投票・申請']
@@ -143,6 +146,7 @@
       li.append(action('解除',()=>favorite(id)));fav.append(li);
     }
     if(!profile.favorites.length) fav.append(node('li','まだありません'));
+    filterFavorites();
     const history=$('profile-history');history.replaceChildren();
     for(const v of profile.votes.slice().reverse()){
       history.append(node('li',v.type+'投票 ・ '+byId.get(v.id).name+' ・ '+String(v.date||'')));
@@ -150,6 +154,12 @@
     for(const r of profile.requests.slice().reverse()) history.append(node('li',(r.kind==='submitted'?'申請送信（自己申告）':'申請フォームを開いた')+' ・ '+r.date));
     if(!profile.votes.length&&!profile.requests.length) history.append(node('li','まだありません'));
   }
+  function filterFavorites(){
+    const q=$('profile-favorite-search').value.trim().toLowerCase();let count=0;
+    for(const item of $('profile-favorites').children){const show=item.textContent.toLowerCase().includes(q);item.hidden=!show;if(show)count++;}
+    $('favorite-filter-count').textContent=profile.favorites.length?count+' / '+profile.favorites.length+' 件':'0 件';
+  }
+  $('profile-favorite-search').addEventListener('input',filterFavorites);
   $('profile-save').addEventListener('click',()=>{
     profile.name=$('profile-name').value.trim().slice(0,30);save();notice('プロフィールを保存しました。');
   });
@@ -170,15 +180,15 @@
   document.addEventListener('meme-vote-saved',event=>{
     const id=event.detail.id;
     if(byId.has(id)&&!profile.votes.some(v=>v.id===id&&v.type==='人気')){
-      profile.votes.push({id,type:'人気',date:new Date().toLocaleDateString('ja-JP')});save();
+      profile.votes.push({id,type:'人気',at:Date.now(),date:new Date().toLocaleDateString('ja-JP')});save();
     }
   });
   document.querySelector('#request').addEventListener('click',event=>{
     if(event.target.closest('a[href^="https://docs.google.com/forms"],a[href^="https://forms.gle"]')){
-      profile.requests.push({kind:'opened',date:new Date().toLocaleDateString('ja-JP')});save();
+      profile.requests.push({kind:'opened',at:Date.now(),date:new Date().toLocaleDateString('ja-JP')});save();
     }
     if(event.target.closest('#request-record')){
-      profile.requests.push({kind:'submitted',date:new Date().toLocaleDateString('ja-JP')});save();
+      profile.requests.push({kind:'submitted',at:Date.now(),date:new Date().toLocaleDateString('ja-JP')});save();
       notice('申請の送信記録をプロフィールに追加しました。');
     }
   });
@@ -203,13 +213,15 @@
   let questions=[],index=0,score=0,answered=false,finished=false,streak=0,bestStreak=0,session={},review=[];
   const settingIds=['quiz-mode','quiz-difficulty','quiz-count'];
   function setQuizSettings(disabled){for(const id of settingIds)$(id).disabled=disabled;}
-  function startQuiz(){
+  function startQuiz(daily=false){
+    if(daily===true&&profile.rounds.some(r=>r.challenge&&r.date===dayKey())){notice("今日のクイズは完走済みです。");return;}
     session={
       mode:$('quiz-mode').value||'mixed',
       difficulty:$('quiz-difficulty').value||'normal',
-      count:Number($('quiz-count').value)||10
+      count:Number($('quiz-count').value)||10,challenge:daily===true,day:dayKey()
     };
-    questions=globalThis.MemeQuiz.create(entries,session.mode,session.difficulty,session.count);
+    if(session.challenge){session.mode='mixed';session.difficulty='normal';session.count=5;$('quiz-mode').value='mixed';$('quiz-difficulty').value='normal';$('quiz-count').value='5';}
+    questions=globalThis.MemeQuiz.create(entries,session.mode,session.difficulty,session.count,session.challenge?Number(dayKey().replaceAll('-','')):undefined);
     index=0;score=0;streak=0;bestStreak=0;answered=false;finished=false;review=[];
     $('quiz-review-panel').hidden=true;$('quiz-review').replaceChildren();
     setQuizSettings(true);showQuestion();
@@ -222,7 +234,7 @@
       $('quiz-progress').textContent='終了 ・ '+score+' / '+questions.length+' 問正解 ・ 最大連続正解 '+bestStreak;
       $('quiz-clue').textContent='結果と解説を確認できます。';$('quiz-art').replaceChildren();
       $('quiz-feedback').textContent='結果をプロフィールに保存しました。';
-      profile.rounds.push({score,total:questions.length,mode:session.mode,difficulty:session.difficulty,streak:bestStreak,types:[...new Set(questions.map(q=>q.type))],date:dayKey()});
+      profile.rounds.push({score,total:questions.length,mode:session.mode,difficulty:session.difficulty,streak:bestStreak,types:[...new Set(questions.map(q=>q.type))],challenge:session.challenge,at:Date.now(),date:session.challenge?session.day:dayKey()});
       profile.rounds=profile.rounds.slice(-500);save();
       const list=$('quiz-review');list.replaceChildren();
       for(const r of review)list.append(node('li',(r.correct?'○':'×')+' ・ '+r.prompt+'\n'+r.explanation,'community-item'));
@@ -263,6 +275,7 @@
     if(picture&&Number(count.value)>10)count.value='10';
   }
   $('quiz-mode').addEventListener('change',updateQuizModes);updateQuizModes();
+  document.addEventListener('community-daily-quiz',()=>startQuiz(true));
   $('quiz-start').addEventListener('click',startQuiz);
   $('quiz-next').addEventListener('click',()=>{if(answered){index++;showQuestion();}});
   $('quiz-share').addEventListener('click',()=>{if(finished)prepare({type:'score',score});});
@@ -283,7 +296,7 @@
     if(!line||!comment.user||comment.updated_at!==comment.created_at)return null;
     try{
       const r=JSON.parse(line.slice(prefix.length));
-      if(!['score','comment','report','hide'].includes(r.type))return null;
+      if(!['score','comment','report','hide','reply','reaction'].includes(r.type))return null;
       return {...r,author:comment.user.login,id:comment.id,url:comment.html_url};
     }catch{return null;}
   }
@@ -323,32 +336,84 @@
     }
     if(!reports.children.length)reports.append(node('li','通報はまだありません。'));
   }
-  let selectedId=entries[0]?.id||'';
+  const requestedMeme=new URLSearchParams(location.search).get('meme');
+  let selectedId=byId.has(requestedMeme)?requestedMeme:(entries[0]?.id||'');
+  const draftKey='memehall-comment-drafts-v1';
+  let drafts={};
+  try{drafts=JSON.parse(localStorage.getItem(draftKey)||'{}')||{};}catch{}
+  function restoreDraft(){
+    $('comment-text').value=typeof drafts[selectedId]==='string'?drafts[selectedId].slice(0,400):'';
+    $('draft-status').textContent=$('comment-text').value?'下書きを復元しました。':'下書きはミームごとにこのブラウザーへ保存されます。';
+  }
+  function saveDraft(){
+    const value=$('comment-text').value.slice(0,400);
+    if(value)drafts[selectedId]=value;else delete drafts[selectedId];
+    try{localStorage.setItem(draftKey,JSON.stringify(drafts));$('draft-status').textContent=value?'下書きを保存しました。':'下書きはありません。';}
+    catch{$('draft-status').textContent='下書きを保存できませんでした。';}
+  }
+  $('comment-text').addEventListener('input',saveDraft);
+  $('draft-clear').addEventListener('click',()=>{$('comment-text').value='';saveDraft();});
+  $('comment-link').addEventListener('click',async()=>{
+    const url=new URL(location.href);url.searchParams.set('meme',selectedId);url.hash='community-comments';
+    const field=$('comment-link-value');field.value=url.href;
+    try{await navigator.clipboard.writeText(url.href);notice('共有リンクをコピーしました。');}
+    catch{field.hidden=false;field.focus();field.select();notice('共有リンクを手動でコピーしてください。');}
+  });
+  for(const id of ['comment-search','comment-sort'])$(id).addEventListener(id==='comment-search'?'input':'change',()=>renderShared());
+
   function renderComments(hidden=new Set()){
     const list=$('meme-comments');list.replaceChildren();
-    const comments=records.filter(r=>r.type==='comment'&&r.meme===selectedId&&typeof r.text==='string'&&!hidden.has(r.id));
-    for(const r of comments.slice(-50).reverse()){
+    const query=$('comment-search').value.trim().toLowerCase();
+    const comments=records.filter(r=>r.type==='comment'&&r.meme===selectedId&&typeof r.text==='string'&&!hidden.has(r.id)&&[r.text,r.author].join(' ').toLowerCase().includes(query));
+    $('comment-count').textContent=loaded?comments.length+' 件の感想':'公開投稿を読み込み中です。';
+    const ordered=$('comment-sort').value==='old'?comments:comments.slice().reverse();
+    for(const r of ordered.slice(0,50)){
       const li=node('li',undefined,'community-item');
       li.append(node('strong',r.author),node('p',r.text.slice(0,400)));
       const controls=node('div',undefined,'community-actions');
+      for(const emoji of ['👍','❤️','😂']){
+        const authors=new Set(records.filter(x=>x.type==='reaction'&&x.target===r.id&&x.emoji===emoji).map(x=>String(x.author).toLowerCase()));
+        controls.append(action(emoji+' '+authors.size,()=>prepare({type:'reaction',target:r.id,emoji})));
+      }
+      controls.append(action('返信を書く',()=>{
+        const text=prompt('返信を入力してください。GitHub で公開されます。');
+        if(text?.trim())prepare({type:'reply',target:r.id,text:text.trim().slice(0,300)});
+      }));
       controls.append(link('元の投稿',r.url),action('通報',()=>{
         const reason=prompt('通報理由を入力してください。公開されるため個人情報は書かないでください。','不適切な内容');
         if(reason?.trim())prepare({type:'report',target:r.id,reason:reason.trim().slice(0,30)});
       }));
-      li.append(controls);list.append(li);
+      li.append(controls);
+      const replies=records.filter(x=>x.type==='reply'&&x.target===r.id&&typeof x.text==='string'&&!hidden.has(x.id));
+      if(replies.length){
+        const thread=node('ul',undefined,'community-list reply-list');
+        for(const reply of replies.slice(-20)){
+          const item=node('li',undefined,'community-item');
+          item.append(node('strong',reply.author),node('p',reply.text.slice(0,300)));
+          item.append(action('通報',()=>{
+            const reason=prompt('公開される通報理由を入力してください。','不適切な内容');
+            if(reason?.trim())prepare({type:'report',target:reply.id,reason:reason.trim().slice(0,30)});
+          }));
+          thread.append(item);
+        }
+        li.append(thread);
+      }
+      list.append(li);
     }
     if(!list.children.length)list.append(node('li',loaded?'コメントはまだありません。':'公開投稿を読み込んでください。'));
   }
   function openComments(id){
     if(!byId.has(id))return;
-    selectedId=id;$('comment-meme').value=id;
-    renderShared();$('community-comments').scrollIntoView({block:'start',behavior:'auto'});
+    selectedId=id;$('comment-meme').value=id;restoreDraft();renderShared();
+    if(location.hash==='#community-comments')$('community-comments').scrollIntoView({block:'start'});else location.hash='community-comments';
     if(!loaded)refresh();
   }
   for(const e of entries){
     const option=node('option',e.name);option.value=e.id;$('comment-meme').append(option);
   }
-  $('comment-meme').addEventListener('change',event=>{selectedId=event.target.value;renderShared();});
+  document.addEventListener('community-open-comments',event=>openComments(event.detail.id));
+  $('comment-meme').value=selectedId;restoreDraft();
+  $('comment-meme').addEventListener('change',event=>{selectedId=event.target.value;restoreDraft();renderShared();});
   $('comment-prepare').addEventListener('click',()=>{
     const text=$('comment-text').value.trim();
     if(!text){notice('コメントを入力してください。');return;}

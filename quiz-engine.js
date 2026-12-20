@@ -46,29 +46,32 @@
     ['EX-255','『ドラえもん』ののび太の動きがカマキリに似ていると話題になった場面。']
   ];
   const genres=['画像・リアクション','セリフ・ネットスラング','キャラクター・動画','人物・ネット文化','スポーツ','ゲーム','アニメ','漫画','特撮','CM・広告','映画','ドラマ'];
-  const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
-  function create(entries,mode,difficulty,count){
+  const shuffle=(a,random=Math.random)=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;};
+  function create(entries,mode,difficulty,count,seed){
+    let state=seed>>>0;
+    const random=seed===undefined?Math.random:()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/4294967296;};
+    const mix=a=>shuffle(a,random);
     const byId=new Map(entries.map(e=>[e.id,e]));
     const pool=clues.filter(([id])=>byId.has(id));
     const size=difficulty==='easy'?3:difficulty==='hard'?6:4;
     const available=mode==='picture'?pool.filter(([id])=>globalThis.MemeQuizArt?.ids.includes(id)):pool;
     const questions=[];let typeOrder=[];
-    for(const [id,clue] of shuffle(available).slice(0,count)){
+    for(const [id,clue] of mix(available).slice(0,count)){
       const entry=byId.get(id);
-      if(mode==='mixed'&&questions.length%3===0)typeOrder=shuffle(['origin','genre','boolean']);
+      if(mode==='mixed'&&questions.length%3===0)typeOrder=mix(['origin','genre','boolean']);
       const type=mode==='mixed'?typeOrder[questions.length%3]:mode;
       let prompt,options,answer,explanation;
       if(type==='genre'){
-        answer=shuffle(entry.genres)[0];
-        const wrong=shuffle(genres.filter(g=>!entry.genres.includes(g))).slice(0,size-1);
-        options=shuffle([answer,...wrong]);
+        answer=mix(entry.genres)[0];
+        const wrong=mix(genres.filter(g=>!entry.genres.includes(g))).slice(0,size-1);
+        options=mix([answer,...wrong]);
         prompt='「'+entry.name+'」に付いているジャンルはどれ？';
         explanation=entry.name+' の登録ジャンルは '+entry.genres.join('・')+' です。';
       }else if(type==='boolean'){
-        const same=Math.random()<.5;
+        const same=random()<.5;
         const alternatives=pool.map(([other])=>byId.get(other)).filter(e=>e.id!==id);
         const similar=alternatives.filter(e=>e.genres.some(g=>entry.genres.includes(g)));
-        const other=shuffle(difficulty==='hard'&&similar.length?similar:alternatives)[0];
+        const other=mix(difficulty==='hard'&&similar.length?similar:alternatives)[0];
         const candidate=same?entry:other;
         prompt='「'+clue+'」の元ネタは「'+candidate.name+'」である。';
         options=['○','×'];answer=same?'○':'×';
@@ -76,8 +79,8 @@
       }else{
         const candidates=available.map(([other])=>byId.get(other)).filter(e=>e.id!==id);
         const similar=candidates.filter(e=>e.genres.some(g=>entry.genres.includes(g)));
-        const ordered=difficulty==='hard'?[...shuffle(similar),...shuffle(candidates.filter(e=>!similar.includes(e)))]:shuffle(candidates);
-        options=shuffle([entry.name,...ordered.slice(0,size-1).map(e=>e.name)]);
+        const ordered=difficulty==='hard'?[...mix(similar),...mix(candidates.filter(e=>!similar.includes(e)))]:mix(candidates);
+        options=mix([entry.name,...ordered.slice(0,size-1).map(e=>e.name)]);
         answer=entry.name;prompt=type==='picture'?'このイラストが示すミームは？':clue;explanation='元ネタは '+entry.name+' です。';
       }
       questions.push({id,type,prompt,options,answer,explanation,art:type==='picture'?globalThis.MemeQuizArt.svg(id):''});
