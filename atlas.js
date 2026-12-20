@@ -9,10 +9,7 @@
   const api='https://api.github.com/repos/pyonsia04-prog/memehalloffame/issues/1/comments';
   const owner='pyonsia04-prog';
   const prefix='MEMEHALL-ATLAS/1 ';
-  const images={
-    'HOF-001':{url:'https://upload.wikimedia.org/wikipedia/commons/7/70/Doge_meme.png',page:'https://commons.wikimedia.org/wiki/File:Doge_meme.png',author:'Roberto Vasarri',license:'CC BY-SA 4.0',licenseUrl:'https://creativecommons.org/licenses/by-sa/4.0/'},
-    'EX-100':{url:'https://upload.wikimedia.org/wikipedia/commons/4/44/CatLolCatExample.jpg',page:'https://commons.wikimedia.org/wiki/File:CatLolCatExample.jpg',author:'Paulo Ordoveza',license:'CC BY 2.0',licenseUrl:'https://creativecommons.org/licenses/by/2.0/'}
-  };
+  const images=globalThis.MemeGalleryPhotos||{};
   const references={
     'HOF-001':{source:'https://foundation.dogecoin.com/blog/2024-05-24-kabosu-obituary/'},
     'EX-88':{source:'https://knowyourmeme.com/editorials/interviews/benjamin-aidoo-of-ghanas-dancing-pallbearers-shares-his-experience-with-inspiring-the-coffin-dance-meme',video:'https://www.youtube.com/watch?v=XG4GxnWWjzo'},
@@ -79,10 +76,13 @@
   }
   function visual(e){
     const image=images[e.id];
-    if(!image)return '<div class="atlas-art">'+art(e)+'<div class="atlas-caption">'+esc(t('図鑑用イラスト・原画像ではありません','Archive illustration · not the original image'))+'</div></div>';
-    return '<figure class="atlas-art atlas-photo"><img src="'+esc(image.url)+'" alt="'+esc(e.name)+'" loading="lazy"><figcaption class="atlas-caption">'+
-      '<a href="'+esc(image.page)+'" target="_blank" rel="noopener">'+esc(image.author)+' / Wikimedia Commons</a> · <a href="'+esc(image.licenseUrl)+'" target="_blank" rel="noopener">'+esc(image.license)+'</a> · '+esc(t('代表例・画像変更なし','Representative example · unmodified'))+'</figcaption>'+
-      '<div class="atlas-image-fallback" hidden>'+art(e)+'</div></figure>';
+    const drawing='../../gallery-art/'+encodeURIComponent(e.id)+'.svg';
+    const illustration='<figure class="gallery-detail-image"><img src="'+esc(drawing)+'" alt="'+esc(e.name)+'"><figcaption>'+esc(t('図鑑用オリジナルイラスト','Original archive illustration'))+'</figcaption></figure>';
+    if(!image?.local)return '<div class="gallery-detail-visual">'+illustration+'</div>';
+    return '<div class="gallery-detail-visual"><figure class="gallery-detail-image"><img src="../../'+esc(image.local)+'" alt="'+esc(image.subject||e.name)+'" loading="lazy"><figcaption>'+
+      esc(image.kind==='example'?t('代表画像','Representative image'):t('関連資料','Related reference'))+' · '+esc(image.subject)+'<br>'+
+      '<a href="'+esc(image.page)+'" target="_blank" rel="noopener">'+esc(image.author)+' / Wikimedia Commons</a> · <a href="'+esc(image.licenseUrl)+'" target="_blank" rel="noopener">'+esc(image.license)+'</a></figcaption>'+
+      '</figure><details><summary>'+esc(t('図鑑用イラストを見る','View archive illustration'))+'</summary>'+illustration+'</details></div>';
   }
   async function translateEntry(e){
     const status=el('atlas-translation-status');
@@ -250,7 +250,7 @@
       (rows.length?'<ul class="atlas-list">'+rows.map(r=>'<li>'+link(r.e)+' · '+esc(r.drop>=.75?t('Ⅰ類','Class I'):r.drop>=.5?t('Ⅱ類','Class II'):t('準絶滅','Preliminary'))+' · '+r.before+' → '+r.after+'</li>').join('')+'</ul>':'<p>'+esc(t('分類に必要な閲覧記録がまだありません。','Not enough browsing history to classify entries yet.'))+'</p>')+'</section>';
   }
   function imagePanel(){
-    return '<section class="atlas-panel"><h3>'+esc(t('画像からミーム検索','Search by image'))+'</h3><p>'+esc(t('画像を端末内で比較します。比較対象は解説イラストと一部の代表画像です。選んだ画像は送信されません。','Images are compared on this device against illustrations and selected representative images. Your image is not uploaded.'))+'</p>'+
+    return '<section class="atlas-panel"><h3>'+esc(t('画像からミーム検索','Search by image'))+'</h3><p>'+esc(t('全収蔵品の図鑑イラストと、収録済みの資料画像を端末内で色と配置から比較します。選んだ画像は送信されません。','Compare colors and layout against archive illustrations and available reference images on this device. Your image is not uploaded.'))+'</p>'+
       '<label>'+esc(t('画像を選択','Choose an image'))+' <input id="atlas-image" type="file" accept="image/*"></label><div id="atlas-image-results" class="atlas-status" role="status"></div></section>';
   }
   function fingerprint(image){
@@ -264,14 +264,15 @@
     target.textContent=t('比較中…','Comparing…');const url=URL.createObjectURL(file);
     try{
       const input=fingerprint(await loadImage(url)), matches=[];
-      for(const id of globalThis.MemeQuizArt?.ids||[]){
-        const e=byId.get(id), svg=globalThis.MemeQuizArt.svg(id);if(!e||!svg)continue;
-        const blob=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));
-        try{const ref=fingerprint(await loadImage(blob));const distance=ref.reduce((s,n,i)=>s+Math.abs(n-input[i]),0)/ref.length;matches.push({e,distance});}finally{URL.revokeObjectURL(blob);}
-      }
-      for(const [id,photo] of Object.entries(images)){
-        const e=byId.get(id);if(!e)continue;
-        try{const ref=fingerprint(await loadImage(photo.url));const distance=ref.reduce((s,n,i)=>s+Math.abs(n-input[i]),0)/ref.length;matches.push({e,distance});}catch{}
+      for(let i=0;i<data.length;i+=16){
+        await Promise.all(data.slice(i,i+16).map(async e=>{
+          const urls=['gallery-art/'+encodeURIComponent(e.id)+'.svg'];
+          if(images[e.id]?.local)urls.push(images[e.id].local);
+          let best=Infinity;
+          for(const src of urls){try{const ref=fingerprint(await loadImage(src));best=Math.min(best,ref.reduce((s,n,j)=>s+Math.abs(n-input[j]),0)/ref.length);}catch{}}
+          if(Number.isFinite(best))matches.push({e,distance:best});
+        }));
+        target.textContent=t('比較中 ','Comparing ')+Math.min(i+16,data.length)+' / '+data.length;
       }
       matches.sort((a,b)=>a.distance-b.distance);
       const unique=[...new Map(matches.map(m=>[m.e.id,m]).reverse()).values()].sort((a,b)=>a.distance-b.distance);

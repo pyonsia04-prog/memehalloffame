@@ -1,0 +1,190 @@
+HOF-001|en|Doge (meme)
+EX-03|en|This Is Fine
+EX-04|en|Nyan Cat
+EX-05,EX-100|en|Lolcat
+EX-07|ja|里崎智也
+EX-08|ja|ちょんまげ小僧
+EX-09|ja|VIVANT
+EX-10|ja|東方Project
+EX-12|en|Distracted Boyfriend
+EX-13|en|Woman Yelling at a Cat
+EX-14|ja|2005年の日本シリーズ
+EX-15|ja|新井貴浩
+EX-16,EX-31,EX-68,EX-178,EX-259|ja|HIKAKIN
+EX-17|ja|マスオ
+EX-18|ja|古木克明
+EX-19,EX-20,EX-27|ja|横浜DeNAベイスターズ
+EX-21|ja|ブックオフコーポレーション
+EX-22|en|Italian brainrot
+EX-23|en|Dubidubidu
+EX-24,EX-216,EX-189,EX-232|ja|呪術廻戦
+EX-25|en|67 (meme)
+EX-26,EX-184,EX-183|ja|水曜日のダウンタウン
+EX-28|ja|野々村竜太郎
+EX-29|ja|本田圭佑
+EX-30|ja|マネーの虎
+EX-32|ja|立花孝志
+EX-34|ja|ぐんぴぃ
+EX-35|ja|東海オンエア
+EX-38|ja|帝京平成大学
+EX-42|ja|眞子内親王
+EX-43,EX-90,EX-177,EX-247|ja|ポケットモンスター (アニメ)
+EX-44,EX-64,EX-81,EX-181,EX-198,EX-205,EX-211,EX-218,EX-230,EX-245,EX-253,EX-254,EX-255,EX-304,EX-305|ja|ドラえもん
+EX-45|ja|銀魂
+EX-46|ja|ひぐらしのなく頃に
+EX-47|ja|ロウきゅーぶ!
+EX-48|ja|魔法少女まどか☆マギカ
+EX-49|ja|河野玄斗
+EX-50|ja|IPhone 3G
+EX-54|ja|かっぱ寿司
+EX-55|ja|西日本高速道路
+EX-58,EX-239,EX-240|ja|鬼滅の刃
+EX-59|ja|小泉進次郎
+EX-61|ja|長友佑都
+EX-62|ja|実演販売
+EX-63,EX-82,EX-182,EX-256,EX-257,EX-258,EX-306,EX-307,EX-308,EX-309|ja|クレヨンしんちゃん
+EX-65|ja|フワちゃん
+EX-66|ja|スカイピース
+EX-67|ja|ツクダオリジナル
+EX-69|ja|アンミカ
+EX-70|ja|宮崎駿
+EX-71|ja|藤井聡太
+EX-72,EX-164,EX-165,EX-166,EX-167,EX-168,EX-169,EX-170,EX-224|ja|ONE PIECE
+EX-73|ja|ドナルド・マクドナルド
+EX-74|ja|小池百合子
+EX-75|ja|星のカービィ (アニメ)
+EX-78|ja|SEIKIN
+EX-79|ja|大迫勇也
+EX-80|ja|アーノルド坊やは人気者
+EX-83|ja|くまのプーさん (2011年の映画)
+EX-86|en|Grumpy Cat
+EX-87|en|SCP Foundation
+EX-88|en|Dancing Pallbearers
+EX-89|en|GigaChad
+EX-91,EX-92|ja|アスキーアート
+EX-93|ja|岸辺露伴
+EX-95|ja|インターネット
+EX-96|ja|メンフクロウ
+EX-97|ja|菊池風磨
+EX-98|ja|日本円
+EX-99|en|Rickrolling
+EX-101|en|Trollface
+EX-102|en|Rage comic
+EX-103|en|Advice Animals
+EX-104|en|Wojak
+EX-105|en|Keyboard Cat
+EX-106|en|Gangnam Style
+EX-107|en|Harlem Shake (meme)
+EX-108|en|Ice Bucket Challenge
+EX-109|en|Hotline Bling
+EX-110|en|Pepe the Frog
+EX-111|en|Mannequin Challenge
+EX-112|en|Michael Jordan
+EX-113|en|Dat Boi
+EX-114|en|Harambe
+EX-115|en|Salt Bae
+EX-116|en|OK boomer
+EX-117|en|Spider-Man pointing at Spider-Man
+EX-118|en|Bernie Sanders
+EX-119|en|Success Kid
+EX-120|en|Bad Luck Brian
+EX-121|en|Stonks
+EX-122|en|Galaxy brain (meme)
+EX-123|en|Change My Mind
+EX-124|en|The Brave Fighter of Sun Fighbird
+EX-125|en|Screaming marmot
+EX-126,EX-203|ja|仮面ライダーディケイド
+EX-127|ja|PlayStation 3
+EX-128|ja|超かぐや姫!
+EX-129,EX-130|ja|人工知能
+EX-131|ja|ショート動画
+EX-132,EX-133|ja|なんでも実況J
+EX-134|ja|保育園落ちた日本死ね
+EX-135|ja|群馬県
+EX-138|ja|スポンジ・ボブ
+EX-139|ja|吉田沙保里
+EX-140|ja|コロッケ
+EX-141|ja|安倍晋三
+EX-142|ja|枝野幸男
+EX-143|ja|阿部寛 (俳優)
+EX-144|ja|西村博之
+EX-145|ja|ちいかわ
+EX-146|ja|サカナクション
+EX-147|ja|M!LK (音楽グループ)
+EX-148|ja|爆弾 (小説)
+EX-149|ja|伊能忠敬
+EX-150|ja|アマビエ
+EX-151|ja|江ノ島電鉄
+EX-152|ja|こっちのけんと
+EX-153|ja|ユスフ・ディケチ
+EX-154|ja|トリッカル もちもちほっぺ大作戦
+EX-155,EX-156|ja|エルシャダイ
+EX-157,EX-158|ja|半沢直樹
+EX-159|ja|米村でんじろう
+EX-160|ja|林修
+EX-162|ja|岸田文雄
+EX-163|ja|ビッグモーター
+EX-171|ja|ぴえん
+EX-172|ja|小林製薬
+EX-173|ja|牛丼
+EX-174|ja|糸井嘉男
+EX-176,EX-246|ja|名探偵コナン
+EX-179|ja|粗品 (お笑い芸人)
+EX-180|ja|マユリカ
+EX-185|ja|村上宗隆
+EX-186|ja|壇ノ浦の戦い
+EX-187|ja|NARUTO -ナルト-
+EX-188|ja|サンボマスター
+EX-190|ja|ドラゴンボール超
+EX-192|ja|オリックス・バファローズ
+EX-193|ja|村田修一
+EX-195|ja|原辰徳
+EX-196|ja|トイ・ストーリー
+EX-197|ja|チコちゃんに叱られる!
+EX-199|ja|電話猫
+EX-200|ja|オードリー (お笑いコンビ)
+EX-202|ja|城之内克也
+EX-204|ja|福田康夫
+EX-207|ja|赤星憲広
+EX-208|ja|ドラゴンボール
+EX-212|ja|ずんだもん
+EX-213|ja|初音ミク
+EX-214|ja|重音テト
+EX-215|ja|大谷翔平
+EX-219|ja|ブルーシー (YouTuber)
+EX-221|ja|ダウンタウンのガキの使いやあらへんで!
+EX-225|ja|ラブライブ!シリーズ
+EX-226|ja|エジプト
+EX-227|ja|しかのこのこのここしたんたん
+EX-229|ja|三笘薫
+EX-231|ja|葬送のフリーレン
+EX-234|ja|日本体育大学
+EX-235,EX-238|ja|トリコ
+EX-236|ja|リサ (BLACKPINK)
+EX-237|ja|チェヨン (TWICE)
+EX-241|ja|千鳥 (お笑いコンビ)
+EX-243|ja|小室圭
+EX-244|ja|遊☆戯☆王
+EX-248,EX-286,EX-287,EX-288,EX-289|ja|ジョジョの奇妙な冒険
+EX-250|ja|一条ゆう
+EX-251|ja|ガチャ (ゲーム)
+EX-261|en|Skibidi Toilet
+EX-262|en|Grimace Shake
+EX-263|en|Hide the Pain Harold
+EX-264|en|Overly Attached Girlfriend
+EX-265|en|Ermahgerd
+EX-266|en|Disaster Girl
+EX-267|en|Scumbag Steve
+EX-268|en|Dramatic Chipmunk
+EX-269|en|Numa Numa
+EX-270|en|Leeroy Jenkins
+EX-273|ja|鋼の錬金術師
+EX-274|ja|ライオン
+EX-278|ja|アクセスカウンター
+EX-285|ja|日笠陽子
+EX-290,EX-291,EX-292|ja|SLAM DUNK
+EX-293,EX-294,EX-295,EX-296|ja|天空の城ラピュタ
+EX-297,EX-298,EX-299|ja|機動戦士ガンダム
+EX-300|ja|けものフレンズ
+EX-301,EX-302|ja|BLEACH
+EX-303|ja|STEINS;GATE
