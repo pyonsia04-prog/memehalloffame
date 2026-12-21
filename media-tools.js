@@ -88,6 +88,7 @@ globalThis.MemeMedia = (() => {
       status.textContent=tr('近い候補を表示しています。画像の類似度による推定です。','Showing similar candidates. Results are estimates.');
       out.innerHTML=best.map((r,i)=>{const e=ctx.data.find(e=>e.id===r.id);return e?'<a href="'+ctx.page(e)+'"><img src="'+esc(new URL(r.src,document.baseURI).href)+'" alt=""><strong>'+esc(e.name)+'</strong><small>#'+(i+1)+'</small></a>':'';}).join('');
       if(!best.length)status.textContent=tr('比較用の画像を読み込めませんでした。','No reference images could be loaded.');
+      else globalThis.MemeBadgeExpansion?.mark('image',String(file.size)+':'+file.type);
     }catch{if(token===run)status.textContent=tr('画像を読み込めませんでした。別の画像を選んでください。','Could not read the image. Try another file.');}
   }
   document.addEventListener('click',e=>{

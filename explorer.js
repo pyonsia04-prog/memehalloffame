@@ -69,7 +69,7 @@ globalThis.MemeExplorer = (() => {
   function refreshMap(){const el=document.getElementById('ex-map-content');if(el)el.innerHTML=mapContent();}
   function refreshSecrets(){const el=document.getElementById('ex-discovery-content');if(el)el.innerHTML=discoveryContent();}
   function activate(b){
-    if(b.dataset.exCountry){selected=b.dataset.exCountry;refreshMap();return;}
+    if(b.dataset.exCountry){selected=b.dataset.exCountry;globalThis.MemeBadgeExpansion?.mark('map',selected);refreshMap();return;}
     if(b.dataset.exZoom){zoom=b.dataset.exZoom==='reset'?1:b.dataset.exZoom==='in'?Math.min(2.5,zoom+.5):Math.max(1,zoom-.5);refreshMap();return;}
     if(b.dataset.exFilter){filter=b.dataset.exFilter;refreshSecrets();return;}
     if(b.dataset.exAnswer){

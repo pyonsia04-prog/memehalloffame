@@ -7,12 +7,13 @@
   const prefix='MEMEHALL-COMMUNITY/1 ';
   const owner='pyonsia04-prog';
   const storageKey='memehall-community-v1';
-  const empty=()=>({name:'',favorites:[],votes:[],requests:[],rounds:[],earned:[]});
+  const empty=()=>({name:'',favorites:[],votes:[],requests:[],rounds:[],earned:[],activities:[]});
   function normalize(value){
     const p=empty();
     if(!value || typeof value!=='object') return p;
     p.name=String(value.name||'').slice(0,30);
     p.earned=Array.isArray(value.earned)?value.earned.filter(id=>typeof id==='string'):[];
+    p.activities=Array.isArray(value.activities)?value.activities.filter(a=>a&&['appraisal','fusion','map','image','observation'].includes(a.type)&&typeof a.key==='string'&&typeof a.date==='string').slice(-3000):[];
     p.favorites=Array.isArray(value.favorites)?[...new Set(value.favorites.filter(id=>byId.has(id)))]:[];
     p.votes=Array.isArray(value.votes)?value.votes.filter(v=>v&&byId.has(v.id)&&['人気','月間'].includes(v.type)).slice(-500):[];
     p.requests=Array.isArray(value.requests)?value.requests.filter(v=>v&&typeof v.date==='string').slice(-200):[];
@@ -101,7 +102,8 @@
       ['picture','絵解き入門','▧','イラストクイズを1回完走する',rounds.filter(r=>r.mode==='picture').length,1,'クイズ'],
       ['picture10','絵解き名人','▣','イラストクイズで10問正解する',Math.max(0,...rounds.filter(r=>r.mode==='picture').map(r=>r.score)),10,'クイズ'],
       ['request','リクエスト参加','✉','申請送信を履歴に記録する',submitted,1,'投票・申請']
-    ].map(([id,name,icon,condition,current,target,category])=>({id,name,icon,condition,current,target,category}));
+    ].map(([id,name,icon,condition,current,target,category])=>({id,name,icon,condition,current,target,category}))
+      .concat(globalThis.MemeBadgeExpansion?.definitions(p,entries)||[]);
   }
 
   function renderBadges(){
@@ -127,16 +129,24 @@
     filterBadges();
   }
   function filterBadges(){
-    const category=$('badge-category').value||'all',status=$('badge-status').value||'all';
+    const category=$('badge-category').value||'all',status=$('badge-status').value||'all',query=$('badge-search').value.trim().toLowerCase();
     let count=0;
     for(const item of $('badge-list').children){
-      const visible=(category==='all'||item.dataset.category===category)&&(status==='all'||item.dataset.earned===status);
+      const visible=(category==='all'||item.dataset.category===category)&&(status==='all'||item.dataset.earned===status)&&(!query||item.textContent.toLowerCase().includes(query));
       item.hidden=!visible;if(visible)count++;
     }
     $('badge-filter-count').textContent=count+'種類を表示';
   }
   for(const id of ['badge-category','badge-status'])$(id).addEventListener('change',filterBadges);
+  $('badge-search').addEventListener('input',filterBadges);
   $('badge-filters').hidden=false;
+  document.addEventListener('meme-achievement-action',event=>{
+    const {type,key}=event.detail||{};
+    if(!['appraisal','fusion','map','image','observation'].includes(type)||typeof key!=='string')return;
+    const date=new Date(Date.now()+9*3600000).toISOString().slice(0,10),token=key.slice(0,120)+'|'+date;
+    if(profile.activities.some(a=>a.type===type&&a.key===token))return;
+    profile.activities.push({type,key:token,date});profile.activities=profile.activities.slice(-3000);save();
+  });
   function renderProfile(){
     $('profile-name').value=profile.name;
     renderBadges();

@@ -185,7 +185,7 @@ globalThis.MemeCulture=(()=>{
     if(b.hasAttribute('data-culture-skip')){answer={score:0};drawAppraisal();}
     if(b.hasAttribute('data-culture-next')){currentQuestion++;if(currentQuestion>=order.length)shuffle();answer=null;drawAppraisal();}
     if(b.hasAttribute('data-fuse'))fuse();
-    if(b.hasAttribute('data-fusion-save')&&fusion){saved=[fusion,...saved].slice(0,30);saveFusions();b.disabled=true;}
+    if(b.hasAttribute('data-fusion-save')&&fusion){saved=[fusion,...saved].slice(0,30);saveFusions();globalThis.MemeBadgeExpansion?.mark('fusion',[fusion.a,fusion.b].sort().join(':'));b.disabled=true;}
     if(b.dataset.fusionRemove!==undefined){saved.splice(Number(b.dataset.fusionRemove),1);saveFusions();}
     if(b.dataset.fusionOpen!==undefined&&saved[Number(b.dataset.fusionOpen)]){showFusion(saved[Number(b.dataset.fusionOpen)]);document.getElementById('fusion-result')?.scrollIntoView({block:'nearest'});}
     if(b.dataset.noteRemove){notes=notes.filter(n=>n.key!==b.dataset.noteRemove);saveNotes();drawNotes();}
@@ -193,9 +193,9 @@ globalThis.MemeCulture=(()=>{
   document.addEventListener('submit',e=>{
     const f=e.target;
     if(f.id==='culture-answer'){e.preventDefault();const v=new FormData(f),q=questions[order[currentQuestion]],item=id(q[0]);
-      answer={score:Number(Number(v.get('decade'))===Math.floor(q[1]/10)*10)+Number(v.get('origin')===q[2])+Number(item.genres.includes(v.get('genre')))};drawAppraisal();}
+      answer={score:Number(Number(v.get('decade'))===Math.floor(q[1]/10)*10)+Number(v.get('origin')===q[2])+Number(item.genres.includes(v.get('genre')))};globalThis.MemeBadgeExpansion?.mark('appraisal',q[0]);drawAppraisal();}
     if(f.id==='culture-observation'){e.preventDefault();const v=new FormData(f);let url;try{url=new URL(String(v.get('url')));if(!['http:','https:'].includes(url.protocol))return;}catch{return;}
-      notes.unshift({key:String(Date.now()),id:String(v.get('id')),url:url.href,note:String(v.get('note')).slice(0,200)});saveNotes();f.reset();drawNotes();}
+      notes.unshift({key:String(Date.now()),id:String(v.get('id')),url:url.href,note:String(v.get('note')).slice(0,200)});saveNotes();globalThis.MemeBadgeExpansion?.mark('observation',String(v.get('id')));f.reset();drawNotes();}
   });
   function mounted(){drawAppraisal();drawConservation();drawSaved();}
   return {annualPanel,awards,conservation,appraisal,alchemy,mounted,drawConservation};

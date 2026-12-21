@@ -228,7 +228,8 @@
         </div>
       
       
-      <section class="community-panel" id="badge-catalog" data-hub-panel="badge-catalog"><h3>バッジ図鑑 <span id="badge-count">全34種類</span></h3><p class="community-muted">全バッジの条件と獲得状況を確認できます。獲得したバッジは記録に残ります。</p><div id="badge-filters" class="badge-filters" hidden><label for="badge-category">分類</label><select id="badge-category"><option value="all">すべて</option><option>お気に入り</option><option>クイズ</option><option>投票・申請</option></select><label for="badge-status">獲得状況</label><select id="badge-status"><option value="all">すべて</option><option value="true">獲得済み</option><option value="false">未獲得</option></select><span id="badge-filter-count" class="community-muted" role="status"></span></div><ul id="badge-list" class="badge-list"><li class="badge-card" data-category="お気に入り"><span class="badge-icon" aria-hidden="true">☆</span><div><strong>収集家</strong><p>お気に入りを1件登録する</p></div></li>
+      <section class="community-panel" id="badge-catalog" data-hub-panel="badge-catalog"><h3>バッジ図鑑 <span id="badge-count">全164種類</span></h3><p class="community-muted">全バッジの条件と獲得状況を確認できます。獲得したバッジは記録に残ります。</p><div id="badge-filters" class="badge-filters" hidden><label for="badge-category">分類</label><select id="badge-category"><option value="all">すべて</option><option>お気に入り</option><option>クイズ</option><option>投票・申請</option><option>ジャンル収集</option><option>探索</option></select><label for="badge-search">バッジ検索</label><input id="badge-search" type="search" placeholder="名前・条件">
+<label for="badge-status">獲得状況</label><select id="badge-status"><option value="all">すべて</option><option value="true">獲得済み</option><option value="false">未獲得</option></select><span id="badge-filter-count" class="community-muted" role="status"></span></div><ul id="badge-list" class="badge-list"><li class="badge-card" data-category="お気に入り"><span class="badge-icon" aria-hidden="true">☆</span><div><strong>収集家</strong><p>お気に入りを1件登録する</p></div></li>
 <li class="badge-card" data-category="お気に入り"><span class="badge-icon" aria-hidden="true">◇</span><div><strong>コレクター</strong><p>お気に入りを5件登録する</p></div></li>
 <li class="badge-card" data-category="お気に入り"><span class="badge-icon" aria-hidden="true">◆</span><div><strong>図鑑コレクター</strong><p>お気に入りを10件登録する</p></div></li>
 <li class="badge-card" data-category="お気に入り"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>収蔵マニア</strong><p>お気に入りを25件登録する</p></div></li>
@@ -260,7 +261,136 @@
 <li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">▣</span><div><strong>絵解き名人</strong><p>イラストクイズで10問正解する</p></div></li>
 <li class="badge-card" data-category="投票・申請"><span class="badge-icon" aria-hidden="true">✉</span><div><strong>リクエスト参加</strong><p>申請送信を履歴に記録する</p></div></li><li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">☀</span><div><strong>今日の挑戦</strong><p>今日のクイズを1回完走する</p></div></li>
 <li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">☼</span><div><strong>三日チャレンジ</strong><p>今日のクイズを3日分完走する</p></div></li>
-<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">✴</span><div><strong>七日チャレンジ</strong><p>今日のクイズを7日分完走する</p></div></li></ul></section>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">✴</span><div><strong>七日チャレンジ</strong><p>今日のクイズを7日分完走する</p></div></li><!-- extra-badges-start --><li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◈</span><div><strong>リアクションの入口</strong><p>画像・リアクションのミームをお気に入りに1件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◆</span><div><strong>リアクションの収集帳</strong><p>画像・リアクションのミームを5件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◈</span><div><strong>ネット語録の入口</strong><p>セリフ・ネットスラングのミームをお気に入りに1件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◆</span><div><strong>ネット語録の収集帳</strong><p>セリフ・ネットスラングのミームを5件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◈</span><div><strong>動画キャラクターの入口</strong><p>キャラクター・動画のミームをお気に入りに1件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◆</span><div><strong>動画キャラクターの収集帳</strong><p>キャラクター・動画のミームを5件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◈</span><div><strong>ネット人物史の入口</strong><p>人物・ネット文化のミームをお気に入りに1件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◆</span><div><strong>ネット人物史の収集帳</strong><p>人物・ネット文化のミームを5件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◈</span><div><strong>スポーツの入口</strong><p>スポーツのミームをお気に入りに1件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◆</span><div><strong>スポーツの収集帳</strong><p>スポーツのミームを5件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◈</span><div><strong>ゲームの入口</strong><p>ゲームのミームをお気に入りに1件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◆</span><div><strong>ゲームの収集帳</strong><p>ゲームのミームを5件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◈</span><div><strong>アニメの入口</strong><p>アニメのミームをお気に入りに1件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◆</span><div><strong>アニメの収集帳</strong><p>アニメのミームを5件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◈</span><div><strong>漫画の入口</strong><p>漫画のミームをお気に入りに1件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◆</span><div><strong>漫画の収集帳</strong><p>漫画のミームを5件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◈</span><div><strong>特撮の入口</strong><p>特撮のミームをお気に入りに1件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◆</span><div><strong>特撮の収集帳</strong><p>特撮のミームを2件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◈</span><div><strong>広告の入口</strong><p>CM・広告のミームをお気に入りに1件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◆</span><div><strong>広告の収集帳</strong><p>CM・広告のミームを5件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◈</span><div><strong>映画の入口</strong><p>映画のミームをお気に入りに1件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◆</span><div><strong>映画の収集帳</strong><p>映画のミームを5件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◈</span><div><strong>ドラマの入口</strong><p>ドラマのミームをお気に入りに1件登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◆</span><div><strong>ドラマの収集帳</strong><p>ドラマのミームを5件登録する</p></div></li>
+<li class="badge-card" data-category="お気に入り"><span class="badge-icon" aria-hidden="true">◇</span><div><strong>小さな収蔵庫</strong><p>お気に入りを3件登録する</p></div></li>
+<li class="badge-card" data-category="お気に入り"><span class="badge-icon" aria-hidden="true">◇</span><div><strong>収蔵棚</strong><p>お気に入りを15件登録する</p></div></li>
+<li class="badge-card" data-category="お気に入り"><span class="badge-icon" aria-hidden="true">◇</span><div><strong>収蔵室</strong><p>お気に入りを30件登録する</p></div></li>
+<li class="badge-card" data-category="お気に入り"><span class="badge-icon" aria-hidden="true">◇</span><div><strong>大収蔵庫</strong><p>お気に入りを75件登録する</p></div></li>
+<li class="badge-card" data-category="お気に入り"><span class="badge-icon" aria-hidden="true">◇</span><div><strong>百選の館</strong><p>お気に入りを100件登録する</p></div></li>
+<li class="badge-card" data-category="お気に入り"><span class="badge-icon" aria-hidden="true">◇</span><div><strong>収蔵アーカイブ</strong><p>お気に入りを150件登録する</p></div></li>
+<li class="badge-card" data-category="お気に入り"><span class="badge-icon" aria-hidden="true">◇</span><div><strong>収蔵博物館</strong><p>お気に入りを200件登録する</p></div></li>
+<li class="badge-card" data-category="お気に入り"><span class="badge-icon" aria-hidden="true">⬡</span><div><strong>二分野探訪</strong><p>お気に入りに2ジャンルを含める</p></div></li>
+<li class="badge-card" data-category="お気に入り"><span class="badge-icon" aria-hidden="true">⬡</span><div><strong>四分野探訪</strong><p>お気に入りに4ジャンルを含める</p></div></li>
+<li class="badge-card" data-category="お気に入り"><span class="badge-icon" aria-hidden="true">⬡</span><div><strong>八分野探訪</strong><p>お気に入りに8ジャンルを含める</p></div></li>
+<li class="badge-card" data-category="お気に入り"><span class="badge-icon" aria-hidden="true">⬡</span><div><strong>十分類の旅</strong><p>お気に入りに10ジャンルを含める</p></div></li>
+<li class="badge-card" data-category="お気に入り"><span class="badge-icon" aria-hidden="true">⬡</span><div><strong>全ジャンル探訪</strong><p>お気に入りに12ジャンルを含める</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◎</span><div><strong>日本発コレクション 1</strong><p>日本発のミームを1件お気に入りに登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◎</span><div><strong>日本発コレクション 5</strong><p>日本発のミームを5件お気に入りに登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◎</span><div><strong>日本発コレクション 15</strong><p>日本発のミームを15件お気に入りに登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◎</span><div><strong>海外発コレクション 1</strong><p>海外発のミームを1件お気に入りに登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◎</span><div><strong>海外発コレクション 5</strong><p>海外発のミームを5件お気に入りに登録する</p></div></li>
+<li class="badge-card" data-category="ジャンル収集"><span class="badge-icon" aria-hidden="true">◎</span><div><strong>海外発コレクション 15</strong><p>海外発のミームを15件お気に入りに登録する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">⚑</span><div><strong>二回目の挑戦</strong><p>クイズを2回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">⚑</span><div><strong>十回の挑戦</strong><p>クイズを10回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">⚑</span><div><strong>五十回の挑戦</strong><p>クイズを50回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">⚑</span><div><strong>百回の挑戦</strong><p>クイズを100回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">⚑</span><div><strong>二百回の挑戦</strong><p>クイズを200回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">✎</span><div><strong>十問の記録</strong><p>累計10問正解する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">✎</span><div><strong>五十問の記録</strong><p>累計50問正解する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">✎</span><div><strong>二百問の記録</strong><p>累計200問正解する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">✎</span><div><strong>五百問の記録</strong><p>累計500問正解する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">✎</span><div><strong>千問の記録</strong><p>累計1000問正解する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">★</span><div><strong>一回で1問正解</strong><p>1回のクイズで1問以上正解する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">★</span><div><strong>一回で3問正解</strong><p>1回のクイズで3問以上正解する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">★</span><div><strong>一回で7問正解</strong><p>1回のクイズで7問以上正解する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">★</span><div><strong>一回で10問正解</strong><p>1回のクイズで10問以上正解する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">★</span><div><strong>一回で15問正解</strong><p>1回のクイズで15問以上正解する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">★</span><div><strong>一回で20問正解</strong><p>1回のクイズで20問以上正解する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>2連続正解</strong><p>2問連続で正解する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>4連続正解</strong><p>4問連続で正解する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>7連続正解</strong><p>7問連続で正解する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>12連続正解</strong><p>12問連続で正解する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>15連続正解</strong><p>15問連続で正解する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>20連続正解</strong><p>20問連続で正解する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">▧</span><div><strong>ミックス名鑑 1</strong><p>ミックスクイズを1回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">▧</span><div><strong>ミックス名鑑 3</strong><p>ミックスクイズを3回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">▧</span><div><strong>ミックス名鑑 10</strong><p>ミックスクイズを10回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">▧</span><div><strong>元ネタ当て名鑑 1</strong><p>元ネタ当てクイズを1回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">▧</span><div><strong>元ネタ当て名鑑 3</strong><p>元ネタ当てクイズを3回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">▧</span><div><strong>元ネタ当て名鑑 10</strong><p>元ネタ当てクイズを10回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">▧</span><div><strong>ジャンル当て名鑑 1</strong><p>ジャンル当てクイズを1回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">▧</span><div><strong>ジャンル当て名鑑 3</strong><p>ジャンル当てクイズを3回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">▧</span><div><strong>ジャンル当て名鑑 10</strong><p>ジャンル当てクイズを10回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">▧</span><div><strong>○×名鑑 1</strong><p>○×クイズを1回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">▧</span><div><strong>○×名鑑 3</strong><p>○×クイズを3回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">▧</span><div><strong>○×名鑑 10</strong><p>○×クイズを10回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">▧</span><div><strong>イラスト名鑑 1</strong><p>イラストクイズを1回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">▧</span><div><strong>イラスト名鑑 3</strong><p>イラストクイズを3回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">▧</span><div><strong>イラスト名鑑 10</strong><p>イラストクイズを10回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">⚑</span><div><strong>やさしいへの挑戦 1</strong><p>やさしいのクイズを1回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">⚑</span><div><strong>やさしいへの挑戦 5</strong><p>やさしいのクイズを5回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">⚑</span><div><strong>やさしいへの挑戦 15</strong><p>やさしいのクイズを15回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">⚑</span><div><strong>普通への挑戦 1</strong><p>普通のクイズを1回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">⚑</span><div><strong>普通への挑戦 5</strong><p>普通のクイズを5回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">⚑</span><div><strong>普通への挑戦 15</strong><p>普通のクイズを15回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">⚑</span><div><strong>難しいへの挑戦 1</strong><p>難しいのクイズを1回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">⚑</span><div><strong>難しいへの挑戦 5</strong><p>難しいのクイズを5回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">⚑</span><div><strong>難しいへの挑戦 15</strong><p>難しいのクイズを15回完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">☀</span><div><strong>2日分の学習記録</strong><p>異なる2日分のクイズを完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">☀</span><div><strong>5日分の学習記録</strong><p>異なる5日分のクイズを完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">☀</span><div><strong>10日分の学習記録</strong><p>異なる10日分のクイズを完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">☀</span><div><strong>14日分の学習記録</strong><p>異なる14日分のクイズを完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">☀</span><div><strong>30日分の学習記録</strong><p>異なる30日分のクイズを完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">☀</span><div><strong>60日分の学習記録</strong><p>異なる60日分のクイズを完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">☼</span><div><strong>日替わり記録 2</strong><p>今日のクイズを異なる2日分完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">☼</span><div><strong>日替わり記録 5</strong><p>今日のクイズを異なる5日分完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">☼</span><div><strong>日替わり記録 10</strong><p>今日のクイズを異なる10日分完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">☼</span><div><strong>日替わり記録 14</strong><p>今日のクイズを異なる14日分完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">☼</span><div><strong>日替わり記録 30</strong><p>今日のクイズを異なる30日分完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">♕</span><div><strong>満点記録 3</strong><p>全問正解を3回達成する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">♕</span><div><strong>満点記録 5</strong><p>全問正解を5回達成する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">♕</span><div><strong>満点記録 10</strong><p>全問正解を10回達成する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">△</span><div><strong>モード巡り 2</strong><p>2種類のクイズモードで完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">△</span><div><strong>モード巡り 3</strong><p>3種類のクイズモードで完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">△</span><div><strong>モード巡り 4</strong><p>4種類のクイズモードで完走する</p></div></li>
+<li class="badge-card" data-category="クイズ"><span class="badge-icon" aria-hidden="true">△</span><div><strong>モード巡り 5</strong><p>5種類のクイズモードで完走する</p></div></li>
+<li class="badge-card" data-category="投票・申請"><span class="badge-icon" aria-hidden="true">✓</span><div><strong>投票記録 3</strong><p>人気投票を3件記録する</p></div></li>
+<li class="badge-card" data-category="投票・申請"><span class="badge-icon" aria-hidden="true">✓</span><div><strong>投票記録 7</strong><p>人気投票を7件記録する</p></div></li>
+<li class="badge-card" data-category="投票・申請"><span class="badge-icon" aria-hidden="true">✓</span><div><strong>投票記録 10</strong><p>人気投票を10件記録する</p></div></li>
+<li class="badge-card" data-category="投票・申請"><span class="badge-icon" aria-hidden="true">✓</span><div><strong>投票記録 30</strong><p>人気投票を30件記録する</p></div></li>
+<li class="badge-card" data-category="投票・申請"><span class="badge-icon" aria-hidden="true">✓</span><div><strong>投票記録 50</strong><p>人気投票を50件記録する</p></div></li>
+<li class="badge-card" data-category="投票・申請"><span class="badge-icon" aria-hidden="true">✓</span><div><strong>投票記録 100</strong><p>人気投票を100件記録する</p></div></li>
+<li class="badge-card" data-category="投票・申請"><span class="badge-icon" aria-hidden="true">✉</span><div><strong>申請記録 2</strong><p>申請送信を自己申告で2件記録する</p></div></li>
+<li class="badge-card" data-category="投票・申請"><span class="badge-icon" aria-hidden="true">✉</span><div><strong>申請記録 5</strong><p>申請送信を自己申告で5件記録する</p></div></li>
+<li class="badge-card" data-category="投票・申請"><span class="badge-icon" aria-hidden="true">✉</span><div><strong>申請記録 10</strong><p>申請送信を自己申告で10件記録する</p></div></li>
+<li class="badge-card" data-category="探索"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>鑑定の記録 1</strong><p>鑑定団で回答することを1回記録する</p></div></li>
+<li class="badge-card" data-category="探索"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>鑑定の記録 3</strong><p>鑑定団で回答することを3回記録する</p></div></li>
+<li class="badge-card" data-category="探索"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>鑑定の記録 10</strong><p>鑑定団で回答することを10回記録する</p></div></li>
+<li class="badge-card" data-category="探索"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>錬金の記録 1</strong><p>錬金術の作品を保存することを1回記録する</p></div></li>
+<li class="badge-card" data-category="探索"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>錬金の記録 3</strong><p>錬金術の作品を保存することを3回記録する</p></div></li>
+<li class="badge-card" data-category="探索"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>錬金の記録 10</strong><p>錬金術の作品を保存することを10回記録する</p></div></li>
+<li class="badge-card" data-category="探索"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>世界地図の記録 1</strong><p>世界ミームマップで国を選ぶことを1回記録する</p></div></li>
+<li class="badge-card" data-category="探索"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>世界地図の記録 3</strong><p>世界ミームマップで国を選ぶことを3回記録する</p></div></li>
+<li class="badge-card" data-category="探索"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>世界地図の記録 10</strong><p>世界ミームマップで国を選ぶことを10回記録する</p></div></li>
+<li class="badge-card" data-category="探索"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>画像探索の記録 1</strong><p>画像検索を実行することを1回記録する</p></div></li>
+<li class="badge-card" data-category="探索"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>画像探索の記録 3</strong><p>画像検索を実行することを3回記録する</p></div></li>
+<li class="badge-card" data-category="探索"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>画像探索の記録 10</strong><p>画像検索を実行することを10回記録する</p></div></li>
+<li class="badge-card" data-category="探索"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>文化観察の記録 1</strong><p>外部使用例を保存することを1回記録する</p></div></li>
+<li class="badge-card" data-category="探索"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>文化観察の記録 3</strong><p>外部使用例を保存することを3回記録する</p></div></li>
+<li class="badge-card" data-category="探索"><span class="badge-icon" aria-hidden="true">✦</span><div><strong>文化観察の記録 10</strong><p>外部使用例を保存することを10回記録する</p></div></li><!-- extra-badges-end --></ul></section>
       <div class="community-panel" id="community-comments" data-hub-panel="community-comments">
         <h3>コメント・感想</h3>
         <p class="community-muted">感想・返信・リアクションは GitHub の公開コメントとして共有されます。ボタンで投稿内容を準備し、GitHub で投稿してください。個人情報は書かないでください。</p>
@@ -288,7 +418,8 @@
 
     <section id="patch-notes" class="wrap" aria-labelledby="patch-title">
       <div class="section-head"><div><div class="section-kicker">Release notes</div><h2 id="patch-title">パッチノート</h2></div><p>図鑑と年表の更新履歴です。</p></div>
-      <article class="patch-entry"><div class="patch-version">Ver. 7.0</div><h3>年間大賞と文化保存を刷新</h3><ul><li>年間投票、部門別順位、月別推移を追加しました。</li><li>絶滅危惧種の参考指標を Wikipedia の外部閲覧統計に変更しました。</li><li>ミーム鑑定団とミーム錬金術を追加し、MHF ロゴに戻しました。</li></ul></article>
+      <article class="patch-entry"><div class="patch-version">Ver. 8.0</div><h3>バッジ図鑑を大幅拡充</h3><ul><li>ジャンル収集、クイズ、投票、探索などのバッジを追加しました。</li><li>名前と獲得条件の検索、分類別の絞り込みに対応しました。</li><li>鑑定団・錬金術・世界地図などの活動も記録できます。</li></ul></article>
+<article class="patch-entry"><div class="patch-version">Ver. 7.0</div><h3>年間大賞と文化保存を刷新</h3><ul><li>年間投票、部門別順位、月別推移を追加しました。</li><li>絶滅危惧種の参考指標を Wikipedia の外部閲覧統計に変更しました。</li><li>ミーム鑑定団とミーム錬金術を追加し、MHF ロゴに戻しました。</li></ul></article>
 <article class="patch-entry"><div class="patch-version">Ver. 6.0</div><h3>音声・画像検索・スマホ通知を更新</h3><ul><li>7件の元動画を出典付きで再生できます。</li><li>画像検索にプレビュー、ドラッグ＆ドロップ、輪郭と色の比較、候補画像を追加しました。</li><li>スマホ向けのサイト内新着一覧と端末通知の案内を追加しました。端末通知はサイトを開いている間に新着を検出した場合に表示します。</li></ul></article>
       <article class="patch-entry"><div class="patch-version">Ver. 5.0</div><h3>世界ミームマップと隠しミーム発見を刷新</h3><ul><li>国境データを使った地図に、国ごとの収蔵件数、拡大・縮小、国別の詳細リンクを追加しました。</li><li>地図と発見ルームをサイドメニューから直接開けます。</li><li>ヒントと選択肢で解放する11問の発見チャレンジ、進捗表示、発見済みの絞り込みを追加しました。記録はブラウザーに保存されます。</li></ul></article>
       <article class="patch-entry"><div class="patch-version">Ver. 4.0</div><h3>画像中心の図鑑にリニューアル</h3><ul><li>全309件に図鑑用イラストを用意し、利用条件を確認した関連資料画像を追加しました。</li><li>画像カード、サイドナビゲーション、スマホ用メニューを一新しました。</li><li>詳細ページに画像の出典とライセンスを表示し、画像検索の比較対象を拡充しました。</li></ul></article>
@@ -947,17 +1078,18 @@
 </script>
 <script src="quiz-art.js?v=2.0"></script>
 <script src="quiz-engine.js?v=2.1"></script>
-<script src="community.js?v=2.1"></script>
+<script src="badge-expansion.js?v=8"></script>
+<script src="community.js?v=8"></script>
 <script src="community-hub.js?v=2.1"></script>
 <script src="atlas-data.js?v=3.1"></script>
 <script src="atlas-en.js?v=3.1"></script>
 <script src="gallery-photos.js?v=4"></script>
 <script src="world-map.js?v=5"></script>
-<script src="explorer.js?v=5"></script>
-<script src="media-tools.js?v=6"></script>
+<script src="explorer.js?v=8"></script>
+<script src="media-tools.js?v=8"></script>
 <script src="meme-notify.js?v=6"></script>
 <script src="culture-data.js?v=7"></script>
-<script src="culture-tools.js?v=7"></script>
+<script src="culture-tools.js?v=8"></script>
 <script src="atlas.js?v=7"></script>
 <script src="gallery-ui.js?v=7"></script>
 </body>
