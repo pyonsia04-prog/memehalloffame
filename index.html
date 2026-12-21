@@ -45,6 +45,7 @@
 <style id="catalog-style">.catalog-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0;color:var(--muted)}.catalog-controls span{margin-right:auto}.catalog-controls select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:9px 14px;background:white}.catalog-pages{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:24px 0}.catalog-pages button,.catalog-pages span{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;font:inherit;color:var(--muted)}.catalog-pages button{border:0;border-radius:50%;background:transparent;cursor:pointer}.catalog-pages button:hover:not(:disabled){background:var(--blue-soft)}.catalog-pages button[aria-current="page"]{background:var(--ink);color:white}.catalog-pages button:disabled{opacity:.35;cursor:default}.footer-socials{display:flex;justify-content:center;align-items:center;gap:12px;padding-top:16px}.footer-socials .x-link{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;background:#111;color:white}</style><link rel="stylesheet" href="community.css?v=2.1"><link rel="stylesheet" href="community-hub.css?v=2.1"><link rel="stylesheet" href="atlas.css?v=3.1"><link rel="stylesheet" href="gallery-ui.css?v=4">
 <link rel="stylesheet" href="explorer.css?v=5">
 <link rel="stylesheet" href="media-tools.css?v=6">
+<link rel="stylesheet" href="culture-tools.css?v=7">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="app-icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes"></head>
@@ -287,7 +288,8 @@
 
     <section id="patch-notes" class="wrap" aria-labelledby="patch-title">
       <div class="section-head"><div><div class="section-kicker">Release notes</div><h2 id="patch-title">パッチノート</h2></div><p>図鑑と年表の更新履歴です。</p></div>
-      <article class="patch-entry"><div class="patch-version">Ver. 6.0</div><h3>音声・画像検索・スマホ通知を更新</h3><ul><li>7件の元動画を出典付きで再生できます。</li><li>画像検索にプレビュー、ドラッグ＆ドロップ、輪郭と色の比較、候補画像を追加しました。</li><li>スマホ向けのサイト内新着一覧と端末通知の案内を追加しました。端末通知はサイトを開いている間に新着を検出した場合に表示します。</li></ul></article>
+      <article class="patch-entry"><div class="patch-version">Ver. 7.0</div><h3>年間大賞と文化保存を刷新</h3><ul><li>年間投票、部門別順位、月別推移を追加しました。</li><li>絶滅危惧種の参考指標を Wikipedia の外部閲覧統計に変更しました。</li><li>ミーム鑑定団とミーム錬金術を追加し、MHF ロゴに戻しました。</li></ul></article>
+<article class="patch-entry"><div class="patch-version">Ver. 6.0</div><h3>音声・画像検索・スマホ通知を更新</h3><ul><li>7件の元動画を出典付きで再生できます。</li><li>画像検索にプレビュー、ドラッグ＆ドロップ、輪郭と色の比較、候補画像を追加しました。</li><li>スマホ向けのサイト内新着一覧と端末通知の案内を追加しました。端末通知はサイトを開いている間に新着を検出した場合に表示します。</li></ul></article>
       <article class="patch-entry"><div class="patch-version">Ver. 5.0</div><h3>世界ミームマップと隠しミーム発見を刷新</h3><ul><li>国境データを使った地図に、国ごとの収蔵件数、拡大・縮小、国別の詳細リンクを追加しました。</li><li>地図と発見ルームをサイドメニューから直接開けます。</li><li>ヒントと選択肢で解放する11問の発見チャレンジ、進捗表示、発見済みの絞り込みを追加しました。記録はブラウザーに保存されます。</li></ul></article>
       <article class="patch-entry"><div class="patch-version">Ver. 4.0</div><h3>画像中心の図鑑にリニューアル</h3><ul><li>全309件に図鑑用イラストを用意し、利用条件を確認した関連資料画像を追加しました。</li><li>画像カード、サイドナビゲーション、スマホ用メニューを一新しました。</li><li>詳細ページに画像の出典とライセンスを表示し、画像検索の比較対象を拡充しました。</li></ul></article>
 <article class="patch-entry"><div class="patch-version">Ver. 3.0</div><h3>図鑑と探索機能を大幅更新</h3><ul><li>全収蔵品の個別ページと、解説の言語切り替えを追加しました。</li><li>世界マップ、画像の類似検索、音声ライブラリ、隠し展示を追加しました。</li><li>年間表彰、ブラウザー内の閲覧統計、絶滅危惧種の記録を追加しました。</li><li>訂正提案、新着通知、配色・文字サイズ・カード表示の設定を追加しました。</li><li>スマホのナビゲーションと図鑑の絞り込みを改善しました。</li></ul></article>
@@ -954,8 +956,10 @@
 <script src="explorer.js?v=5"></script>
 <script src="media-tools.js?v=6"></script>
 <script src="meme-notify.js?v=6"></script>
-<script src="atlas.js?v=6"></script>
-<script src="gallery-ui.js?v=6"></script>
+<script src="culture-data.js?v=7"></script>
+<script src="culture-tools.js?v=7"></script>
+<script src="atlas.js?v=7"></script>
+<script src="gallery-ui.js?v=7"></script>
 </body>
 </html>
 

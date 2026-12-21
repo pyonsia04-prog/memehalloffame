@@ -5,12 +5,12 @@ function icon(size){
   const raw=Buffer.alloc(size*(size*4+1));
   for(let y=0;y<size;y++)for(let x=0;x<size;x++){
     const u=x/size*40,v=y/size*40;
-    const diamond=Math.abs(u-20)/12+Math.abs(v-16)/7;
-    const lower=Math.abs(v-(23+Math.max(0,1-Math.abs(u-20)/12)*7))<1.3&&Math.abs(u-20)<13;
-    const bottom=Math.abs(v-(28+Math.max(0,1-Math.abs(u-20)/12)*7))<1.3&&Math.abs(u-20)<13;
-    const white=Math.abs(diamond-1)<.17||lower||bottom;
+    const glyphs=['10001 11011 10101 10101 10001 10001 10001','10001 10001 10001 11111 10001 10001 10001','11111 10000 10000 11110 10000 10000 10000'];
+    const gx=Math.floor((u-9)/1.45),gy=Math.floor((v-15)/1.45),letter=Math.floor(gx/6),col=gx%6;
+    const mark=letter>=0&&letter<3&&col>=0&&col<5&&gy>=0&&gy<7&&glyphs[letter].split(' ')[gy][col]==='1';
+    const border=(u>5&&u<35&&v>5&&v<35)&&(u<6||u>34||v<6||v>34);
     const i=y*(size*4+1)+1+x*4;
-    raw.set(white?[255,255,255,255]:[83,84,216,255],i);
+    raw.set(mark||border?[32,33,31,255]:[247,246,242,255],i);
   }
   const ih=Buffer.alloc(13);ih.writeUInt32BE(size,0);ih.writeUInt32BE(size,4);ih[8]=8;ih[9]=6;
   fs.writeFileSync('app-icon-'+size+'.png',Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',ih),chunk('IDAT',zlib.deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]));

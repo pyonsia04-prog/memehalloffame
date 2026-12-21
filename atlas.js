@@ -194,24 +194,8 @@
   function mapPanel(){
     return globalThis.MemeExplorer.mapPanel({data,country,countries,lang,page});
   }
-  function annualPanel(){
-    const year=new Date().getFullYear();
-    return '<section class="atlas-panel"><h3>'+esc(t('年間ミーム大賞','Annual meme awards'))+'</h3><p>'+esc(t('公開された月間投票を年ごとに集計します。年の途中は暫定結果です。','Monthly public ballots are counted by year. Current-year results are provisional.'))+'</p>'+
-      '<label>'+esc(t('対象年','Year'))+' <select id="atlas-year">'+Array.from({length:5},(_,i)=>'<option value="'+(year-i)+'">'+(year-i)+'</option>').join('')+'</select></label><div id="atlas-awards" class="atlas-status">'+esc(t('集計を読み込みます。','Loading results.'))+'</div></section>';
-  }
-  function awards(){
-    const target=el('atlas-awards');if(!target)return;
-    if(!feedLoaded){target.textContent=t('公開投票を読み込めませんでした。再読み込みしてください。','Public ballots could not be loaded. Reload to try again.');return;}
-    const year=el('atlas-year').value;
-    const records=globalThis.atlasBallots||[];
-    const cats=[[t('今年のミーム','Meme of the year'),()=>true],[t('海外ミーム','Overseas'),e=>e.origin==='world'],[t('アニメミーム','Anime'),e=>e.genres.includes('アニメ')]];
-    target.innerHTML=cats.map(([label,test])=>{
-      const tally=new Map();
-      for(const v of records){const e=byId.get(v.id);if(v.year===year&&e&&test(e))tally.set(e.id,(tally.get(e.id)||0)+1);}
-      const top=[...tally].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,3);
-      return '<h4>'+esc(label)+'</h4>'+(top.length?'<ol>'+top.map(([id,n])=>'<li>'+link(byId.get(id))+' · '+n+'</li>').join('')+'</ol>':esc(t('対象の投票はありません。','No ballots for this year.')));
-    }).join('');
-  }
+  function annualPanel(){return globalThis.MemeCulture.annualPanel({data,lang,page});}
+  function awards(){globalThis.cultureFeedLoaded=feedLoaded;globalThis.MemeCulture.awards(feedLoaded);}
   function audioPanel(){return globalThis.MemeMedia.audioPanel({data,lang,page});}
   const secrets=[
     {id:'first',name:'図鑑のしおり',en:'Archive bookmark',condition:1,ja:'閉じた図鑑から、しおりだけがひょっこり顔を出す。図鑑オリジナルの隠し展示です。',eng:'A bookmark peeks out of a closed archive. An original hidden exhibit.'},
@@ -221,18 +205,7 @@
   function secretsPanel(){
     return globalThis.MemeExplorer.secretsPanel({data,lang,page});
   }
-  function conservation(){
-    const now=new Date(), split=dateKey(new Date(now.getTime()-30*86400000)), start=dateKey(new Date(now.getTime()-60*86400000));
-    const rows=data.map(e=>{
-      const d=state.views[e.id]||{};let before=0,after=0;
-      for(const [day,n] of Object.entries(d)){if(day>=start&&day<split)before+=n;else if(day>=split)after+=n;}
-      for(const day of globalThis.atlasPosts?.[e.id]||[]){if(day>=start&&day<split)before++;else if(day>=split)after++;}
-      const drop=before>=3?(before-after)/before:0;
-      return {e,before,after,drop};
-    }).filter(r=>r.drop>=.25).sort((a,b)=>b.drop-a.drop).slice(0,30);
-    return '<section class="atlas-panel"><h3>'+esc(t('ミーム絶滅危惧種制度','Endangered meme register'))+'</h3><p>'+esc(t('直近30日とその前30日の、このブラウザーの閲覧数と公開コメント数を合計して比較します。前期間3件以上を対象に、減少率75%以上をⅠ類、50%以上をⅡ類、25%以上を準絶滅とします。全利用者の閲覧数は未集計です。','Compares this browser’s views plus public comments across two 30-day periods. At least 3 earlier events are required. Declines of 75%, 50% and 25% mark classes I, II and preliminary. Site-wide views are not included.'))+'</p>'+
-      (rows.length?'<ul class="atlas-list">'+rows.map(r=>'<li>'+link(r.e)+' · '+esc(r.drop>=.75?t('Ⅰ類','Class I'):r.drop>=.5?t('Ⅱ類','Class II'):t('準絶滅','Preliminary'))+' · '+r.before+' → '+r.after+'</li>').join('')+'</ul>':'<p>'+esc(t('分類に必要な閲覧記録がまだありません。','Not enough browsing history to classify entries yet.'))+'</p>')+'</section>';
-  }
+  function conservation(){return globalThis.MemeCulture.conservation({data,lang,page});}
   function imagePanel(){return globalThis.MemeMedia.imagePanel({data,lang,page});}
   function notificationPanel(){return globalThis.MemeNotify.panel({data,lang,page});}
   function checkNew(){
@@ -254,9 +227,9 @@
     section.innerHTML='<div class="atlas-kicker">Archive tools</div><h2>'+esc(t('図鑑ツール','Archive tools'))+'</h2>'+
       '<p>'+esc(t('表示設定、世界の分布、年間表彰や収蔵記録をまとめて確認できます。','Explore display settings, origins, annual awards and archive records.'))+'</p>'+
       '<nav class="atlas-nav"><a href="#atlas-settings">'+esc(t('表示設定','Settings'))+'</a><a href="#atlas-explore">'+esc(t('探索','Explore'))+'</a><a href="#atlas-records">'+esc(t('記録と管理','Records'))+'</a></nav>'+
-      '<div id="atlas-settings">'+settings()+'</div><div id="atlas-explore">'+mapPanel()+secretsPanel()+'<div class="atlas-grid">'+imagePanel()+audioPanel()+'</div></div>'+
-      '<div id="atlas-records" class="atlas-grid">'+annualPanel()+'<section class="atlas-panel"><h3>'+esc(t('図鑑の閲覧統計','Archive views'))+'</h3>'+chart(counts())+'</section><div id="atlas-conservation">'+conservation()+'</div>'+notificationPanel()+correctionDesk()+'</div>';
-    updatePressed();awards();drawProposals();
+      '<div id="atlas-settings">'+settings()+'</div><div id="atlas-explore">'+mapPanel()+secretsPanel()+globalThis.MemeCulture.appraisal({data,lang,page})+globalThis.MemeCulture.alchemy({data,lang,page})+'<div class="atlas-grid">'+imagePanel()+audioPanel()+'</div></div>'+
+      '<div id="atlas-records">'+annualPanel()+'<div id="atlas-conservation">'+conservation()+'</div><div class="atlas-grid"><section class="atlas-panel"><h3>'+esc(t('図鑑の閲覧統計','Archive views'))+'</h3>'+chart(counts())+'</section>'+notificationPanel()+correctionDesk()+'</div></div>';
+    updatePressed();awards();drawProposals();globalThis.MemeCulture.mounted();
   }
   function mobileNavigation(){
     const nav=document.querySelector('.nav-links'), holder=document.querySelector('header .nav');
@@ -304,7 +277,7 @@
         const r=await fetch(url);if(!r.ok)throw Error('feed');
         comments.push(...await r.json());url=/<([^>]+)>; rel="next"/.exec(r.headers.get('Link')||'')?.[1]||'';
       }
-      const approvals=new Set(), list=[], ballots=[], posts={};
+      const approvals=new Set(), list=[], ballots=[], annual=[], posts={};
       for(const c of comments){
         if(c.updated_at!==c.created_at)continue;
         const body=(c.body||'').trim();
@@ -313,6 +286,13 @@
         if(vote&&byId.has(vote[1].toUpperCase()))ballots.push({id:vote[1].toUpperCase(),year:month.slice(0,4),user:c.user?.login,month});
         const communityLine=body.split(/\r?\n/).find(line=>line.startsWith('MEMEHALL-COMMUNITY/1 '));
         if(communityLine){try{const p=JSON.parse(communityLine.slice('MEMEHALL-COMMUNITY/1 '.length));if(p.type==='comment'&&byId.has(p.meme)){(posts[p.meme] ||= []).push(month+'-'+String(new Date(new Date(c.created_at).getTime()+9*3600000).getUTCDate()).padStart(2,'0'));}}catch{}}
+        if(body.startsWith('MEMEHALL-ANNUAL/1 ')){
+          try{const p=JSON.parse(body.slice('MEMEHALL-ANNUAL/1 '.length));
+            if(/^\d{4}$/.test(p.year)&&['all','world','anime','manga','game','sport','film'].includes(p.category)&&byId.has(p.id)&&c.user?.login)
+              annual.push({year:p.year,category:p.category,id:p.id,user:c.user.login.toLowerCase(),month});
+          }catch{}
+          continue;
+        }
         if(!body.startsWith(prefix))continue;
         let p;try{p=JSON.parse(body.slice(prefix.length));}catch{continue;}
         if(p.type==='approve'&&c.user?.login?.toLowerCase()===owner)approvals.add(String(p.key));
@@ -321,11 +301,12 @@
       }
       const seen=new Set();
       globalThis.atlasBallots=ballots.filter(v=>{const k=v.user+'-'+v.month;if(seen.has(k))return false;seen.add(k);return true;});
+      const annualSeen=new Set();globalThis.cultureAnnualBallots=annual.filter(v=>{const k=v.user+"-"+v.year+"-"+v.category;if(annualSeen.has(k))return false;annualSeen.add(k);return true;});
       globalThis.atlasPosts=posts;
       proposals=list.map(p=>({...p,approved:approvals.has(p.key)}));
       approved=new Map();for(const p of proposals)if(p.approved)approved.set(p.id,p);
       feedLoaded=true;
-      if(detail)renderDetail();else{decorate();awards();drawProposals();const box=el('atlas-conservation');if(box)box.innerHTML=conservation();}
+      if(detail)renderDetail();else{decorate();awards();drawProposals();const box=el('atlas-conservation');if(box){box.innerHTML=conservation();globalThis.MemeCulture.drawConservation();}}
     }catch{feedLoaded=false;if(!detail){awards();drawProposals();}}
   }
   async function copy(text,status){

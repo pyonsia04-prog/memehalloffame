@@ -23,12 +23,14 @@
     sun:'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2'
   };
   const icon=name=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[name]+'"/></svg>';
-  const brand='<svg aria-hidden="true" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#5354d8"/><path d="M8 17l12-7 12 7-12 7z M8 23l12 7 12-7 M8 28l12 7 12-7" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>';
+  const brand='MHF';
   const navItems=[
     ['#top','ホーム','home'],['#collection','ミーム図鑑','grid'],['#featured','公式殿堂','award'],
     ['#monthly-hall','月間殿堂','award'],['#ranking','ランキング','chart'],['#timeline','ミーム年表','clock'],
     ['#community','交流広場','chat'],['#world-meme-map','世界ミームマップ','globe'],['#hidden-discoveries','隠しミーム発見','compass'],
     ['#meme-image-search','画像から検索','search'],['#meme-audio','音声ライブラリ','music'],['#meme-notifications','新着通知','bell'],
+    ['#annual-awards','年間ミーム大賞','award'],['#culture-conservation','絶滅危惧種','globe'],
+    ['#meme-appraisal','ミーム鑑定団','list'],['#meme-alchemy','ミーム錬金術','compass'],
     ['#atlas-tools','図鑑ツール','tools'],['#request','掲載リクエスト','mail'],['#patch-notes','更新履歴','list']
   ];
   function navHtml(){return navItems.map(([href,label,i])=>'<a href="'+href+'" data-gallery-nav="'+href+'">'+icon(i)+'<span>'+label+'</span></a>').join('');}
@@ -60,7 +62,7 @@
   },true);
   document.body.classList.add('gallery-home');
   const brandEl=$('header .brand');
-  if(brandEl)brandEl.innerHTML='<span class="gallery-brand-mark">'+brand+'</span><span>ミーム殿堂図鑑<small>MEME HALL OF FAME</small></span>';
+  if(brandEl)brandEl.innerHTML='<span class="gallery-brand-mark gallery-brand-monogram" aria-hidden="true">'+brand+'</span><span>ミーム殿堂図鑑<small>Internet culture archive</small></span>';
   const nav=$('header .nav-links');
   if(nav){nav.innerHTML=navHtml();nav.setAttribute('aria-label','アーカイブのナビゲーション');}
   const mobile=$('#atlas-mobile-nav nav');if(mobile)mobile.innerHTML=navHtml();
