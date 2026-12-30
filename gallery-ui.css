@@ -52,6 +52,21 @@ body.gallery-home,.atlas-detail{background:var(--gallery-bg);color:var(--gallery
 .gallery-breadcrumb span{font-size:10px;letter-spacing:.14em;font-weight:800}
 .gallery-breadcrumb i{font-style:normal;color:#9ba3b8}
 .gallery-breadcrumb strong{color:var(--gallery-ink);font-weight:700}
+.archive-switch{position:relative;flex:none}
+.archive-switch summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;border:1px solid var(--gallery-line);border-radius:10px;padding:8px 11px;background:var(--gallery-panel);color:var(--gallery-ink);font-size:13px;font-weight:700}
+.archive-switch summary::-webkit-details-marker{display:none}
+.archive-switch summary span:last-child{color:var(--gallery-muted)}
+.archive-switch[open] summary{border-color:var(--gallery-primary)}
+.archive-switch-menu{position:absolute;top:calc(100% + 7px);left:0;z-index:50;display:grid;gap:3px;min-width:245px;padding:6px;border:1px solid var(--gallery-line);border-radius:13px;background:var(--gallery-panel);box-shadow:var(--gallery-shadow)}
+.archive-switch-menu a{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-radius:9px;color:var(--gallery-ink);font-size:13px;font-weight:750}
+.archive-switch-menu a span{color:var(--gallery-muted);font-size:12px;font-weight:500}
+.archive-switch-menu a:hover{background:var(--gallery-soft);color:var(--gallery-primary)}
+.manga-series-filter{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px auto;padding:12px 14px;max-width:min(1320px,calc(100% - 64px));border:1px solid var(--gallery-line);border-radius:13px;background:var(--gallery-panel);color:var(--gallery-ink);font-size:13px;font-weight:700}
+.manga-series-filter select{flex:1 1 220px;min-width:0;max-width:420px;padding:10px 12px;border:1px solid var(--gallery-line);border-radius:9px;background:var(--gallery-bg);color:var(--gallery-ink);font:inherit}
+.manga-hall #rooms,.manga-hall #featured,.manga-hall #monthly-hall,.manga-hall #ranking,.manga-hall #request,.manga-hall #timeline,.manga-hall #community,.manga-hall #atlas-tools,.manga-hall #patch-notes,.manga-hall #about{display:none!important}
+.manga-hall .hero{grid-template-columns:minmax(0,1.1fr) minmax(280px,.9fr)}
+.manga-hall .gallery-topbar{justify-content:flex-start;gap:14px}
+.manga-hall .gallery-topbar .gallery-utilities{margin-left:auto}
 .gallery-utilities button{
   display:inline-flex;align-items:center;gap:8px;min-height:39px;border:1px solid var(--gallery-line);border-radius:11px;
   padding:0 11px;background:var(--gallery-panel);color:var(--gallery-muted);font-size:13px;cursor:pointer
@@ -200,6 +215,10 @@ html[data-atlas-theme=dark] .gallery-home .card p{color:var(--gallery-muted)}
   .gallery-home .atlas-wrap{max-width:calc(100% - 28px)}
   .gallery-home .atlas-quick{max-width:none}
   .gallery-breadcrumb strong,.gallery-breadcrumb i{display:none}
+  .archive-switch summary{gap:6px;padding:7px 9px;font-size:12px}
+  .archive-switch-menu{min-width:min(245px,78vw)}
+  .manga-series-filter{max-width:calc(100% - 28px);align-items:stretch;flex-direction:column}
+  .manga-series-filter select{max-width:none;width:100%}
   .gallery-utilities button{min-height:36px}
   .gallery-home .hero{grid-template-columns:1fr;gap:15px;padding:24px 0 16px}
   .gallery-home .hero h1{font-size:clamp(35px,9vw,50px)}

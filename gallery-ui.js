@@ -2,6 +2,9 @@
   'use strict';
   if(document.body.dataset.memeId)return;
   const data=globalThis.MemeAtlasData||[],photos=globalThis.MemeGalleryPhotos||{},byId=new Map(data.map(e=>[e.id,e]));
+  const mangaHall=document.body.dataset.mangaHall==='true';
+  const hallName=mangaHall?'マンガ殿堂図鑑':'ミーム殿堂図鑑';
+  const hallRoot=location.pathname.includes('/manga/')?location.pathname.replace(/manga\/.*$/,''):location.pathname.replace(/index\.html$/,'');
   const $=s=>document.querySelector(s);
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const icons={
@@ -23,8 +26,10 @@
     sun:'M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M12 2v3 M12 19v3 M2 12h3 M19 12h3 M5 5l2 2 M17 17l2 2 M19 5l-2 2 M7 17l-2 2'
   };
   const icon=name=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+icons[name]+'"/></svg>';
-  const brand='MHF';
-  const navItems=[
+  const brand=mangaHall?'MHF/M':'MHF';
+  const navItems=mangaHall?[
+    ['#top','ホーム','home'],['#collection','マンガ図鑑','grid']
+  ]:[
     ['#top','ホーム','home'],['#collection','ミーム図鑑','grid'],['#featured','公式殿堂','award'],
     ['#monthly-hall','月間殿堂','award'],['#ranking','ランキング','chart'],['#timeline','ミーム年表','clock'],
     ['#community','交流広場','chat'],['#world-meme-map','世界ミームマップ','globe'],['#hidden-discoveries','隠しミーム発見','compass'],
@@ -45,7 +50,7 @@
   function decorate(){
     document.querySelectorAll('#cards .card[data-card-id]').forEach(card=>{
       const e=byId.get(card.dataset.cardId);if(!e||card.querySelector('.gallery-cover'))return;
-      const c=cover(e),figure=document.createElement('div');figure.className='gallery-cover';
+      const c=cover(e,mangaHall?'../':'');figure=document.createElement('div');figure.className='gallery-cover';
       figure.innerHTML=imageMarkup(e)+'<span class="gallery-cover-label">'+({example:'代表画像',related:'関連資料',art:'図鑑イラスト'}[c.kind])+'</span>';
       card.prepend(figure);
       const p=photos[e.id];
@@ -62,7 +67,7 @@
   },true);
   document.body.classList.add('gallery-home');
   const brandEl=$('header .brand');
-  if(brandEl)brandEl.innerHTML='<span class="gallery-brand-mark gallery-brand-monogram" aria-hidden="true">'+brand+'</span><span>ミーム殿堂図鑑<small>Internet culture archive</small></span>';
+  if(brandEl)brandEl.innerHTML='<span class="gallery-brand-mark gallery-brand-monogram" aria-hidden="true">'+brand+'</span><span>'+hallName+'<small>'+(mangaHall?'Manga archive':'Internet culture archive')+'</small></span>';
   const nav=$('header .nav-links');
   if(nav){nav.innerHTML=navHtml();nav.setAttribute('aria-label','アーカイブのナビゲーション');}
   const mobile=$('#atlas-mobile-nav nav');if(mobile)mobile.innerHTML=navHtml();
@@ -75,24 +80,35 @@
   const main=$('main'),hero=$('.hero');
   if(main&&hero){
     const bar=document.createElement('div');bar.className='gallery-topbar wrap';
-    bar.innerHTML='<div class="gallery-breadcrumb"><span>ARCHIVE</span><i>/</i><strong>ミーム殿堂図鑑</strong></div>'+
+    bar.innerHTML='<details class="archive-switch"><summary><span>'+hallName+'</span><span aria-hidden="true">⌄</span></summary><div class="archive-switch-menu"><a href="'+esc(hallRoot)+'">MHF <span>ミーム殿堂図鑑</span>'+(mangaHall?'':' ✓')+'</a><a href="'+esc(hallRoot)+'manga/">MANGA <span>マンガ殿堂図鑑</span>'+(mangaHall?' ✓':'')+'</a></div></details><div class="gallery-breadcrumb"><span>ARCHIVE</span><i>/</i><strong>'+hallName+'</strong></div>'+
       '<div class="gallery-utilities"><button type="button" data-gallery-search>'+icon('search')+'<span>図鑑を検索</span><kbd>/</kbd></button>'+
       '<button type="button" class="gallery-theme" data-setting="theme" aria-label="配色を切り替える"></button></div>';
     main.prepend(bar);
-    const title=hero.querySelector('h1');if(title)title.innerHTML='ミームの世界を、<br><span>画像で巡る。</span>';
-    const kicker=hero.querySelector('.eyebrow');if(kicker)kicker.textContent='Internet culture archive';
-    const copy=hero.querySelector('.hero-copy');if(copy)copy.textContent='名場面からネットの名セリフまで。画像を眺めながら、ミームの元ネタと広がりをたどれます。';
-    const actions=hero.querySelector('.actions');if(actions)actions.innerHTML='<a class="button" href="#collection">画像で図鑑を見る <span aria-hidden="true">↗</span></a><a class="button secondary" href="#timeline">年表をたどる</a>';
+    const title=hero.querySelector('h1');if(title)title.innerHTML=mangaHall?'マンガの名場面を、<br><span>図鑑に残す。</span>':'ミームの世界を、<br><span>画像で巡る。</span>';
+    const kicker=hero.querySelector('.eyebrow');if(kicker)kicker.textContent=mangaHall?'Manga and comic archive':'Internet culture archive';
+    const copy=hero.querySelector('.hero-copy');if(copy)copy.textContent=mangaHall?'漫画作品から広がった名台詞や名場面を、作品ごとに探せるアーカイブ。好きな場面の由来と広がりをたどれます。':'名場面からネットの名セリフまで。画像を眺めながら、ミームの元ネタと広がりをたどれます。';
+    const actions=hero.querySelector('.actions');if(actions)actions.innerHTML=mangaHall?'<a class="button" href="#collection">収蔵品を見る <span aria-hidden="true">↗</span></a><a class="button secondary" href="#series-filter">作品から探す</a>':'<a class="button" href="#collection">画像で図鑑を見る <span aria-hidden="true">↗</span></a><a class="button secondary" href="#timeline">年表をたどる</a>';
     const poster=hero.querySelector('.poster');
     if(poster){
       const mosaic=document.createElement('div');mosaic.className='gallery-mosaic';
-      mosaic.innerHTML=['HOF-001','EX-03','EX-25'].map((id,i)=>{
-        const e=byId.get(id);return e?'<a class="gallery-mosaic-tile tile-'+i+'" href="meme/'+esc(id)+'/">'+imageMarkup(e)+'<span><small>'+['FEATURED','COMIC','TREND'][i]+'</small><strong>'+esc(e.name)+'</strong></span></a>':'';
+      mosaic.innerHTML=(mangaHall?data.slice(0,3).map(e=>e.id):['HOF-001','EX-03','EX-25']).map((id,i)=>{
+        const e=byId.get(id);return e?'<a class="gallery-mosaic-tile tile-'+i+'" href="'+(mangaHall?'../':'')+'meme/'+esc(id)+'/">'+imageMarkup(e,mangaHall?'../':'')+'<span><small>'+['FEATURED','COMIC','TREND'][i]+'</small><strong>'+esc(e.name)+'</strong></span></a>':'';
       }).join('');
       poster.replaceWith(mosaic);
     }
     const collection=$('#collection'),tools=$('#atlas-tools');
     if(collection){hero.after(collection);if(tools)collection.after(tools);}
+    if(mangaHall){
+      document.body.classList.add('manga-hall');
+      const stats=hero.querySelector('.hero-stats');if(stats)stats.innerHTML='<div><strong>'+data.length+'</strong><span>漫画ミーム</span></div><i></i><div><strong>'+new Set(data.map(e=>e.details?.manga).filter(Boolean)).size+'</strong><span>作品</span></div><i></i><div><strong>∞</strong><span>まだ増えます</span></div>';
+      const heading=$('#collection .section-head h2');if(heading)heading.textContent='マンガ殿堂図鑑';
+      const intro=$('#collection .section-head p');if(intro)intro.textContent='漫画作品の台詞や名場面から広がったミームを、作品名で探せます。';
+      const titles=[...new Set(data.map(e=>e.details?.manga).filter(Boolean).filter(n=>n!=='その他・作品未分類'))].sort((a,b)=>a.localeCompare(b,'ja'));
+      const select=document.createElement('label');select.id='series-filter';select.className='manga-series-filter';select.innerHTML='<span>作品から絞り込む</span><select aria-label="漫画作品から絞り込む"><option value="">すべての漫画作品</option>'+titles.map(n=>'<option value="'+esc(n)+'">'+esc(n)+'</option>').join('')+'<option value="__other">その他・作品未分類</option></select>';
+      $('#atlas-quick-settings')?.after(select);
+      select.querySelector('select').addEventListener('change',e=>{const search=$('#search');if(!search)return;search.value=e.target.value==='__other'?'':e.target.value;search.dispatchEvent(new Event('input',{bubbles:true}));if(e.target.value==='__other')document.querySelectorAll('#cards .card[data-card-id]').forEach(card=>{const entry=byId.get(card.dataset.cardId);card.hidden=!!entry?.details?.manga;});});
+      for(const section of ['#rooms','#featured','#monthly-hall','#ranking','#request','#timeline','#community','#atlas-tools','#patch-notes','#about'])document.querySelector(section)?.setAttribute('hidden','');
+    }
   }
   const theme=$('.gallery-theme');
   function updateTheme(){

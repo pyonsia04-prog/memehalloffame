@@ -60,7 +60,7 @@
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const el=id=>document.getElementById(id);
   const dateKey=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
-  const page=e=>(detail?'../':'meme/')+encodeURIComponent(e.id)+'/';
+  const page=e=>(detail?'../':document.body.dataset.mangaHall==='true'?'../meme/':'meme/')+encodeURIComponent(e.id)+'/';
   const link=e=>'<a href="'+page(e)+'">'+esc(e.name)+'</a>';
   const countryLabel=e=>{const c=countries.find(c=>c.id===country(e));return c[lang()];};
   let approved=new Map(), proposals=[], feedLoaded=false;
