@@ -17,7 +17,7 @@ let html=`<!doctype html>
 </body></html>`;
 html=html.replace('</style>','.page-size{display:flex;align-items:center;gap:8px}.page-size select{font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px 10px;background:white}.catalog-pages{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;margin:24px 0}.catalog-pages button,.catalog-pages span{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:42px;font:inherit;color:var(--muted)}.catalog-pages button{border:0;border-radius:50%;background:transparent;cursor:pointer}.catalog-pages button:hover:not(:disabled){background:var(--soft)}.catalog-pages button[aria-current=page]{background:var(--ink);color:white}.catalog-pages button:disabled{opacity:.35;cursor:default}.catalog-pages .ellipsis{min-width:22px}@media(max-width:520px){.catalog-pages button,.catalog-pages span{min-width:36px;height:36px}}</style>');
 html=html.replace('<div class="results"><span id="count" aria-live="polite"></span><span>作品を選んで詳細を確認</span></div><div id="cards" class="cards"></div>', '<div class="results"><span id="count" aria-live="polite"></span><label class="page-size" for="page-size">表示件数<select id="page-size"><option value="10">10件ずつ</option><option value="50">50件ずつ</option><option value="100">100件ずつ</option></select></label></div><div id="cards" class="cards"></div><nav id="catalog-pages" class="catalog-pages" aria-label="図鑑のページ切り替え"></nav>');
-html=html.replace('catalog.js?v=2','catalog.js?v=3');
+html=html.replace('catalog.js?v=2','catalog.js?v=4');
 fs.mkdirSync('manga',{recursive:true});
 fs.writeFileSync('manga/index.html',html,'utf8');
 console.log('Built standalone manga works encyclopedia');
