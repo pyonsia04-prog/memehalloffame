@@ -73,19 +73,8 @@ globalThis.MemeCulture=(()=>{
       '<label>'+esc(tr('観察メモ','Observation'))+' <input name="note" required maxlength="200"></label><button>'+esc(tr('この端末に保存','Save on this device'))+'</button></form><div id="culture-observations"></div></details></section>';
   }
   function drawConservation(){
-    const box=document.getElementById('culture-conservation-results');if(!box)return;
-    const source=globalThis.MemeCultureData||{rows:[]},rows=source.rows.map(trend).filter(x=>x&&id(x.row.id)).sort((a,b)=>b.drop-a.drop);
-    const l=levels();
-    box.innerHTML='<p class="culture-note">'+esc(tr('資料取得日','Data collected'))+' '+esc(source.collected)+' · <a href="https://doc.wikimedia.org/generated-data-platform/aqs/analytics-api/documentation/getting-started.html" target="_blank" rel="noopener">Wikimedia Analytics</a></p>'+
-      '<div class="culture-chips">'+['all','1','2','3','0'].map(k=>'<button type="button" data-culture-level="'+k+'" aria-pressed="'+(levelFilter===k)+'">'+esc(k==='all'?tr('すべて','All'):l[k])+'</button>').join('')+'</div>'+
-      '<div class="culture-conservation-grid">'+rows.filter(r=>levelFilter==='all'||String(r.level)===levelFilter).map(r=>{
-        const e=id(r.row.id),pct=Math.round(r.drop*100),last=r.row.months.slice(-12),max=Math.max(1,...last.map(m=>m.views));
-        const change=pct>=0?tr(pct+'%減',pct+'% lower'):tr(Math.abs(pct)+'%増',Math.abs(pct)+'% higher');
-        return '<article class="culture-record"><small>'+esc(l[r.level])+'</small><h4><a href="'+ctx.page(e)+'">'+esc(e.name)+'</a></h4><strong>'+esc(change)+'</strong>'+
-          '<div class="culture-spark" aria-label="'+esc(tr('直近12か月の閲覧数','Views in the latest 12 months'))+'">'+last.map(m=>'<i title="'+esc(m.month)+' · '+m.views+'" style="height:'+Math.max(2,36*m.views/max)+'px"></i>').join('')+'</div>'+
-          '<p>'+esc(tr('過去最高の12か月','Earlier peak 12 months'))+' ('+esc(r.peakEnd)+') '+r.peak.toLocaleString()+' → '+r.recent.toLocaleString()+' '+esc(tr('閲覧','views'))+' ('+esc(last[0].month)+'–'+esc(last.at(-1).month)+')</p>'+
-          '<a href="'+esc(r.row.article)+'" target="_blank" rel="noopener">Wikipedia ↗</a> · <a href="https://trends.google.com/trends/explore?date=today%205-y&amp;q='+encodeURIComponent(e.name)+'" target="_blank" rel="noopener">Google Trends ↗</a></article>';
-      }).join('')+'</div><p class="culture-note">'+esc(tr('判定は減少率80%以上をⅠ類、60%以上をⅡ類、40%以上を準絶滅とする参考分類です。記事がないミームは未判定です。再流行や検索語の違いも考慮してください。','Reference classes use declines of 80%, 60% and 40%. Memes without an article are unclassified. Revivals and search terms can affect interpretation.'))+'</p>';
+    const box=document.getElementById('culture-conservation-results');if(!box||!ctx)return;
+    globalThis.MemeConservation?.render(box,{lang:()=>ctx.lang(),find:id,page:e=>ctx.page(e)});
     drawNotes();
   }
   function drawNotes(){const box=document.getElementById('culture-observations');if(box)box.innerHTML=notes.map(n=>'<p><a href="'+esc(n.url)+'" target="_blank" rel="noopener">'+esc(id(n.id)?.name||n.id)+'</a> · '+esc(n.note)+' <button type="button" data-note-remove="'+esc(n.key)+'">'+esc(tr('削除','Remove'))+'</button></p>').join('');}

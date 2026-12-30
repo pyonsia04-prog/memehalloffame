@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '17 3 * * *'
 
 permissions:
   contents: read
@@ -23,6 +25,9 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v4
+      - name: Refresh public culture statistics
+        continue-on-error: ${{ github.event_name == 'push' }}
+        run: node update-culture-data.cjs
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
